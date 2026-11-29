@@ -1,12 +1,102 @@
-# Hypothesis Testing
+# Praktikum P10: Konsep dan Uji Hipotesis
 
-```{r}
-library(knitr)
+::: {style="text-align:center;"}
+```{=html}
+<img class="zoom-img"
+     src="../images/author/Afnan.png"
+     style="width:250px;
+            height:250px;
+            border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;
+            margin:auto;" />
 ```
+
+<h3 class="zoom-text" style="margin-top:12px;">
+
+Afnan Nur Fakhru Arifin
+
+</h3>
+
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+
+<a class="zoom-link" href="https://www.linkedin.com/in/afnan-nur-fakhru-arifin-77776740b" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;"/>
+LinkedIn </a> [\|]{style="margin:0 6px;"}
+<a class="zoom-link" href="https://github.com/abenan3038" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+<img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;"/>
+GitHub </a> [\|]{style="margin:0 6px;"}
+<a class="zoom-link" href="mailto:gantengnan4@gmail.com"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;"/>
+Email </a>
+
+</p>
+
+```{=html}
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">
+```
+
+Mahasiswa <strong>Sains Data</strong> di <strong>Institut Teknologi
+Sains Bandung</strong>, dengan ketertarikan mendalam pada teknologi,
+kecerdasan buatan (AI), dan analisis data terapan.
+
+</p>
+:::
+
+------------------------------------------------------------------------
 
 ## Pendahuluan
 
-### Logika Uji Hipotesis
+**Program Studi:** Data Science **Konteks Sesi:** Pertemuan 10 -- Konsep dan Uji Hipotesis
+
+Dalam sidang pengadilan berlaku asas **praduga tak bersalah**: terdakwa dianggap tidak bersalah sampai jaksa menghadirkan bukti yang **cukup kuat** untuk meyakinkan hakim sebaliknya. Jika bukti kurang kuat, putusannya adalah "tidak terbukti bersalah" -- bukan "terbukti tidak bersalah". Hakim juga bisa keliru: menghukum orang yang tidak bersalah, atau membebaskan orang yang bersalah.
+
+Uji hipotesis bekerja dengan logika yang **persis sama**. Kita memulai dengan asumsi "tidak ada efek/perbedaan" ($H_0$), lalu bertanya: **jika asumsi itu benar, seberapa mengejutkan data yang kita peroleh?** Jika sangat mengejutkan, kita menolak asumsi tersebut. Pertemuan ini membangun kerangka konsepnya; Pertemuan 11--14 menerapkannya pada berbagai uji.
+
+::: {.callout-note title="Catatan Tambahan"}
+Menurut pemahaman saya, uji hipotesis bukanlah suatu metode yang dapat memberikan kepastian mutlak terhadap suatu dugaan, melainkan membantu kita mengambil keputusan berdasarkan bukti yang tersedia. Hal ini karena data yang digunakan berasal dari sampel sehingga masih terdapat kemungkinan terjadinya kesalahan dalam pengambilan keputusan. Oleh karena itu, hasil uji hipotesis perlu dipahami sebagai keputusan yang memiliki tingkat ketidakpastian, bukan sebagai kebenaran yang sepenuhnya pasti.
+:::
+
+::: {.callout-tip title="Pertanyaan Pemantik"}
+Jika hasil pengamatan menunjukkan adanya perbedaan dari kondisi yang seharusnya, apakah kita bisa langsung menyimpulkan bahwa kondisi tersebut memang telah berubah?
+
+Belum tentu. Justru perbedaan tersebut menjadi alasan kita mempelajari uji hipotesis
+:::
+
+### Tujuan Pembelajaran
+
+Setelah menyelesaikan praktikum ini, mahasiswa mampu:
+
+1. Merumuskan **hipotesis nol ($H_0$)** dan **hipotesis alternatif ($H_1$)**, baik dua arah maupun satu arah.
+2. Menjelaskan **tingkat signifikansi ($\alpha$)**, **statistik uji**, **nilai kritis**, dan **daerah penolakan**.
+3. Menghitung dan menafsirkan ***p-value*** dengan benar.
+4. Mengambil **keputusan** (tolak $H_0$ atau gagal menolak $H_0$) dan menuliskan kesimpulan dalam konteks.
+5. Menjelaskan **kesalahan Tipe I dan Tipe II**, ***power***, serta faktor yang memengaruhinya melalui simulasi.
+6. Membedakan **signifikansi statistik** dan **signifikansi praktis**, serta mengenali penyalahgunaan *p-value*.
+
+### Peta Alur Belajar
+
+| Tahap | Bagian | Fokus |
+|:------|:-------|:------|
+| 1 | Logika Uji Hipotesis | Analogi pengadilan; "seberapa mengejutkan?" |
+| 2 | Merumuskan Hipotesis | $H_0$, $H_1$; dua arah dan satu arah |
+| 3 | Komponen Uji | $\alpha$, statistik uji, nilai kritis, *p-value* |
+| 4 | Prosedur Lima Langkah | Contoh lengkap dua arah dan satu arah |
+| 5 | Hubungan dengan CI | Uji dua arah vs selang kepercayaan |
+| 6 | Kesalahan Tipe I dan II | Simulasi $\alpha$, $\beta$, dan *power* |
+| 7 | Menafsirkan dengan Bijak | Signifikansi praktis; miskonsepsi; *p-hacking* |
+| 8--9 | Studi Kasus & Latihan Mandiri | Pemantauan kepatuhan baku mutu |
+| 10--12 | Referensi Praktis | Kesalahan umum, *cheat sheet* R, glosarium |
+
+> Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tambahan).
+
+---
+
+## Logika Uji Hipotesis
 
 | Pengadilan | Uji Hipotesis |
 |:-----------|:--------------|
@@ -19,13 +109,18 @@ library(knitr)
 | Menghukum orang tak bersalah | Kesalahan **Tipe I** |
 | Membebaskan orang bersalah | Kesalahan **Tipe II** |
 
-#### **Ilustrasi: Apakah Mesin Pengisi Masih Tepat?**
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, penggunaan hipotesis nol sebagai asumsi awal bertujuan agar suatu klaim tidak langsung dianggap benar hanya berdasarkan dugaan atau pengamatan terbatas. Kita perlu memiliki bukti yang cukup kuat sebelum menyatakan bahwa terdapat perbedaan atau perubahan. Prinsip ini membuat keputusan statistik menjadi lebih objektif karena kesimpulan didasarkan pada kekuatan bukti, bukan sekadar keinginan untuk membuktikan suatu dugaan.
+:::
+
+### **Ilustrasi: Apakah Mesin Pengisi Masih Tepat?**
 
 Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata **250 gram** dengan $\sigma = 6$ gram. Sampel 36 kemasan menghasilkan $\bar{x} = 247{,}6$ gram. Apakah mesin perlu dikalibrasi, atau selisih 2,4 gram itu sekadar kebetulan sampling?
 
 Jika mesin benar ($\mu = 250$), maka menurut CLT $\bar{x} \sim N(250, 6/\sqrt{36} = 1)$. Kita lihat seberapa "jauh" 247,6 dari distribusi tersebut:
 
 ```{r}
+library(knitr)
 mu0 <- 250; sigma <- 6; n <- 36; xbar <- 247.6
 se <- sigma / sqrt(n)
 
@@ -43,11 +138,15 @@ mean(abs(xbar_jika_H0 - mu0) >= abs(xbar - mu0))   # seberapa sering selisih seb
 
 Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana pun) hanya terjadi sekitar 1.6% dari waktu. Angka inilah yang disebut ***p-value***. Karena sangat jarang, kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.
 
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan hasil simulasi, diperoleh p-value sekitar 0,01579. Artinya, apabila mesin sebenarnya bekerja dengan rata-rata pengisian 250 gram, kemungkinan memperoleh hasil sampel yang setidaknya sama ekstremnya dengan pengamatan tersebut relatif kecil. Namun, hal ini tidak secara otomatis membuktikan bahwa mesin pasti mengalami kerusakan. Hasil tersebut hanya memberikan bukti yang cukup kuat untuk meragukan asumsi awal sehingga pemeriksaan atau kalibrasi lebih lanjut perlu dilakukan.
+:::
+
 ---
 
-# Merumuskan Hipotesis
+## Merumuskan Hipotesis
 
-## Hipotesis Nol dan Alternatif
+### Hipotesis Nol dan Alternatif
 
 | | Hipotesis Nol ($H_0$) | Hipotesis Alternatif ($H_1$ atau $H_a$) |
 |:--|:--|:--|
@@ -57,7 +156,7 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 
 > **Aturan penting:** hipotesis selalu dinyatakan tentang **parameter populasi** ($\mu$, $p$, $\sigma$), **bukan** statistik sampel. Menulis "$H_0 : \bar{x} = 250$" adalah keliru, karena $\bar{x}$ sudah kita ketahui.
 
-## Tiga Bentuk Hipotesis
+### Tiga Bentuk Hipotesis
 
 | Bentuk | $H_0$ | $H_1$ | Daerah penolakan | Contoh pertanyaan |
 |:-------|:------|:------|:-----------------|:------------------|
@@ -65,7 +164,11 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 | **Satu arah kanan** | $\mu \leq \mu_0$ | $\mu > \mu_0$ | Ekor kanan | "Apakah rata-rata TSS **melebihi** baku mutu?" |
 | **Satu arah kiri** | $\mu \geq \mu_0$ | $\mu < \mu_0$ | Ekor kiri | "Apakah umur baterai **kurang dari** klaim 20 jam?" |
 
-## Menerjemahkan Kalimat Menjadi Hipotesis
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, pemilihan bentuk hipotesis sangat menentukan arah analisis karena setiap bentuk pengujian memiliki fokus pertanyaan yang berbeda. Uji dua arah digunakan ketika kita ingin mengetahui apakah terdapat perbedaan tanpa menentukan arah tertentu, sedangkan uji satu arah digunakan ketika sejak awal kita memiliki dugaan yang lebih spesifik, seperti peningkatan atau penurunan. Oleh karena itu, pemilihan hipotesis tidak boleh dilakukan hanya untuk mendapatkan hasil yang signifikan, tetapi harus berdasarkan tujuan penelitian yang telah ditentukan sebelum data dianalisis.
+:::
+
+### Menerjemahkan Kalimat Menjadi Hipotesis
 
 | Kata kunci dalam klaim | Tanda di $H_1$ |
 |:-----------------------|:---------------|
@@ -77,13 +180,17 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 
 ---
 
-# Komponen Uji Hipotesis
+## Komponen Uji Hipotesis
 
-## Tingkat Signifikansi ($\alpha$)
+### Tingkat Signifikansi ($\alpha$)
 
 $\alpha$ adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung -- peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: 0,05; 0,01; atau 0,10. $\alpha$ **ditetapkan sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
 
-## Statistik Uji
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, penentuan tingkat signifikansi sebelum analisis dilakukan merupakan langkah penting untuk menjaga objektivitas penelitian. Apabila nilai signifikansi baru ditentukan setelah melihat p-value, peneliti berpotensi memilih batas yang menguntungkan hasil penelitiannya sendiri. Hal tersebut dapat menyebabkan keputusan menjadi tidak objektif. Oleh karena itu, nilai α sebaiknya ditetapkan sejak awal dengan mempertimbangkan konsekuensi apabila terjadi kesalahan Tipe I.
+:::
+
+### Statistik Uji
 
 Statistik uji mengukur **seberapa jauh** estimasi sampel dari nilai $H_0$, dalam satuan *standard error*:
 
@@ -96,7 +203,11 @@ z_hitung
 
 Rata-rata sampel berada `r abs(round(z_hitung, 2))` *standard error* di bawah nilai yang diklaim.
 
-## Nilai Kritis dan Daerah Penolakan
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan hasil perhitungan, diperoleh nilai statistik uji sebesar -2,4. Tanda negatif menunjukkan bahwa rata-rata sampel berada di bawah nilai yang diasumsikan dalam hipotesis nol. Sementara itu, besarnya nilai absolut menunjukkan seberapa jauh hasil pengamatan dari nilai hipotesis jika diukur menggunakan standard error. Menurut saya, semakin jauh nilai statistik uji dari nol, semakin tidak sesuai hasil pengamatan dengan kondisi yang diasumsikan dalam H0.
+:::
+
+### Nilai Kritis dan Daerah Penolakan
 
 **Nilai kritis** adalah batas yang memisahkan daerah "tidak mengejutkan" dan daerah penolakan, ditentukan oleh $\alpha$ dan arah uji.
 
@@ -128,7 +239,11 @@ par(mfrow = c(1, 1))
 
 Daerah merah adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji dua arah, $\alpha$ dibagi dua ke kedua ekor.
 
-## P-Value
+::: {.callout-note title="Catatan Tambahan"}
+Perbedaan daerah penolakan pada uji dua arah dan satu arah menunjukkan bahwa keputusan statistik sangat bergantung pada pertanyaan yang ingin dijawab. Pada uji dua arah, kemungkinan perbedaan diperhatikan dari kedua sisi distribusi, sedangkan pada uji satu arah perhatian hanya diberikan pada satu sisi sesuai dugaan penelitian. Dengan demikian, penentuan arah pengujian harus dilakukan secara tepat karena dapat memengaruhi batas pengambilan keputusan.
+:::
+
+### P-Value
 
 > ***P-value*** adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**.
 
@@ -155,7 +270,11 @@ abline(v = c(-1.96, 1.96), lty = 2, col = "firebrick")
 text(z_hitung, 0.12, labels = paste0("z = ", round(z_hitung, 2)), pos = 2)
 ```
 
-## Keputusan: Dua Pendekatan yang Setara
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, p-value yang semakin kecil menunjukkan bahwa data yang diperoleh semakin sulit dijelaskan apabila hipotesis nol benar. Namun, hal tersebut tidak otomatis berarti penelitian memiliki kualitas yang lebih baik atau efek yang ditemukan lebih besar. Nilai p-value juga dipengaruhi oleh ukuran sampel dan variasi data. Oleh karena itu, p-value perlu dipertimbangkan bersama ukuran efek dan selang kepercayaan agar hasil penelitian dapat dipahami secara lebih menyeluruh.
+:::
+
+### Keputusan: Dua Pendekatan yang Setara
 
 | Pendekatan | Tolak $H_0$ jika | Contoh mesin kopi |
 |:-----------|:-----------------|:------------------|
@@ -175,7 +294,7 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan *p-value* le
 
 ---
 
-# Prosedur Lima Langkah
+## Prosedur Lima Langkah
 
 | Langkah | Isi |
 |:--------|:----|
@@ -184,6 +303,10 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan *p-value* le
 | 3 | Pilih uji yang sesuai, periksa asumsi, hitung statistik uji |
 | 4 | Tentukan nilai kritis dan/atau *p-value*, ambil keputusan |
 | 5 | Tulis **kesimpulan dalam konteks** masalah (bukan sekadar "tolak $H_0$") |
+
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, tujuan akhir dari uji hipotesis bukan hanya memperoleh keputusan berupa menolak atau gagal menolak H0, tetapi juga menjelaskan arti keputusan tersebut terhadap permasalahan yang sedang diteliti. Sebagai contoh, keputusan menolak H0 pada kasus mesin pengisi kopi perlu diterjemahkan menjadi kesimpulan bahwa terdapat bukti perbedaan rata-rata berat pengisian dari target 250 gram. Dengan demikian, hasil analisis statistik dapat digunakan sebagai dasar pertimbangan untuk mengambil tindakan nyata.
+:::
 
 Kita bungkus perhitungan uji z satu sampel dalam sebuah fungsi agar dapat dipakai ulang.
 
@@ -198,7 +321,7 @@ uji_z <- function(xbar, mu0, sigma, n, arah = c("dua", "kanan", "kiri"), alpha =
 }
 ```
 
-## Contoh 1 (Dua Arah): Mesin Pengisi Kopi
+### Contoh 1 (Dua Arah): Mesin Pengisi Kopi
 
 1. $H_0 : \mu = 250$ gram (mesin tepat); $H_1 : \mu \neq 250$ gram (mesin perlu dikalibrasi).
 2. $\alpha = 0{,}05$.
@@ -211,7 +334,7 @@ uji_z(xbar = 247.6, mu0 = 250, sigma = 6, n = 36, arah = "dua")
 4. $\lvert z \rvert = 2{,}4 > 1{,}96$ dan *p-value* $\approx 0{,}016 < 0{,}05 \Rightarrow$ **tolak $H_0$**.
 5. **Kesimpulan:** pada taraf signifikansi 5%, terdapat bukti yang cukup bahwa rata-rata pengisian mesin berbeda dari 250 gram (data menunjukkan cenderung kurang). Mesin sebaiknya diperiksa dan dikalibrasi.
 
-## Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman
+### Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman
 
 Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya **paling lama** 48 jam. Asosiasi konsumen curiga waktunya lebih lama. Data historis menunjukkan $\sigma = 10$ jam. Sampel 50 pengiriman menghasilkan $\bar{x} = 50{,}1$ jam.
 
@@ -228,7 +351,7 @@ uji_z(xbar = 50.1, mu0 = 48, sigma = 10, n = 50, arah = "kanan")
 
 ---
 
-# Hubungan Uji Dua Arah dan Selang Kepercayaan
+## Hubungan Uji Dua Arah dan Selang Kepercayaan
 
 Uji dua arah dengan taraf $\alpha$ **setara** dengan memeriksa apakah $\mu_0$ berada di dalam selang kepercayaan $(1 - \alpha) \times 100\%$:
 
@@ -246,11 +369,15 @@ round(ci, 3)
 
 Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan **rentang nilai $\mu$ yang masuk akal** -- di sini rata-rata pengisian kemungkinan antara `r round(ci[1], 1)` dan `r round(ci[2], 1)` gram, sehingga kekurangannya kemungkinan antara `r round(250 - ci[2], 1)` dan `r round(250 - ci[1], 1)` gram per kemasan.
 
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, penggunaan confidence interval memberikan informasi yang lebih lengkap dibandingkan hanya menyampaikan keputusan uji hipotesis. Uji hipotesis membantu menentukan apakah terdapat bukti yang cukup untuk menolak suatu klaim, sedangkan confidence interval memberikan gambaran mengenai rentang nilai parameter yang masih masuk akal berdasarkan data. Dalam kasus mesin kopi, kita tidak hanya mengetahui bahwa rata-rata pengisian berbeda dari 250 gram, tetapi juga memperoleh gambaran bahwa rata-rata pengisian diperkirakan berada pada rentang 245,64 hingga 249,56 gram.
+:::
+
 ---
 
-# Kesalahan Tipe I, Tipe II, dan Power
+## Kesalahan Tipe I, Tipe II, dan Power
 
-## Tabel Keputusan
+### Tabel Keputusan
 
 | | **$H_0$ benar** | **$H_0$ salah** |
 |:--|:--|:--|
@@ -264,7 +391,11 @@ Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan **rentang 
 | Filter spam ($H_0$: bukan spam) | Email penting masuk folder spam | Spam lolos ke kotak masuk |
 | Uji A/B ($H_0$: desain baru tidak lebih baik) | Meluncurkan desain yang sebenarnya tidak lebih baik | Melewatkan desain yang sebenarnya lebih baik |
 
-## Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, kesalahan Tipe I dan Tipe II sama-sama perlu diperhatikan karena keduanya dapat menimbulkan kerugian, meskipun dampaknya berbeda. Kesalahan Tipe I terjadi ketika kita menyimpulkan terdapat suatu efek atau perbedaan padahal sebenarnya tidak ada, sedangkan kesalahan Tipe II terjadi ketika kita gagal mendeteksi efek yang sebenarnya ada. Dalam penerapannya, peneliti perlu mempertimbangkan jenis kesalahan mana yang memiliki konsekuensi lebih besar agar keputusan yang diambil tidak hanya tepat secara statistik, tetapi juga tepat secara praktis.
+:::
+
+### Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
 
 Jika mesin **benar-benar** tepat ($\mu = 250$) dan kita menguji 10.000 sampel berbeda, berapa kali kita keliru menolak $H_0$?
 
@@ -286,7 +417,11 @@ abline(v = 0.05, col = "firebrick", lwd = 2)
 
 Ketika $H_0$ benar, *p-value* tersebar **merata** antara 0 dan 1; sekitar 5% di antaranya jatuh di bawah 0,05 murni karena kebetulan. Itulah makna $\alpha$.
 
-## Simulasi: Kesalahan Tipe II dan Power
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan hasil simulasi, proporsi kesalahan Tipe I sebesar 0,0482 atau sekitar 4,82%, mendekati tingkat signifikansi yang ditetapkan sebesar 5%. Menurut saya, hal ini menunjukkan bahwa penggunaan uji hipotesis tidak dapat sepenuhnya menghilangkan kemungkinan kesalahan. Bahkan ketika kondisi sebenarnya sesuai dengan H0, masih terdapat kemungkinan hasil sampel jatuh ke daerah penolakan akibat variasi acak dalam pengambilan sampel.
+:::
+
+### Simulasi: Kesalahan Tipe II dan Power
 
 Sekarang anggap mesin **benar-benar** mengisi rata-rata 248 gram ($H_0$ salah). Seberapa sering uji kita mendeteksinya?
 
@@ -308,7 +443,11 @@ c(Power_simulasi = power_sim(248, 36), Power_teori = round(power_teori(248, 36),
 
 Dengan $n = 36$, uji hanya mendeteksi selisih 2 gram sekitar 52% dari waktu; sekitar 48% dari waktu mesin yang salah setel **lolos** (kesalahan Tipe II).
 
-## Kurva Power: Faktor yang Memengaruhi
+::: {.callout-note title="Catatan Tambahan"}
+Dari hasil simulasi, diperoleh power sekitar 50,78%, yang berarti pengujian hanya mampu mendeteksi perbedaan rata-rata sebesar 2 gram sekitar separuh dari keseluruhan pengujian yang dilakukan ketika kondisi tersebut benar-benar terjadi. Menurut saya, nilai ini menunjukkan bahwa ukuran sampel sebanyak 36 kemasan belum cukup kuat untuk mendeteksi perbedaan tersebut secara konsisten. Akibatnya, masih terdapat kemungkinan yang cukup besar bahwa mesin yang sebenarnya mengalami penyimpangan tidak berhasil terdeteksi.
+:::
+
+### Kurva Power: Faktor yang Memengaruhi
 
 ```{r}
 mu_seq <- seq(245, 255, by = 0.05)
@@ -340,11 +479,15 @@ n_power <- function(delta, sigma, alpha = 0.05, power = 0.80) {
 n_power(delta = 2, sigma = 6)   # sampel agar selisih 2 gram terdeteksi dengan power 80%
 ```
 
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan grafik, peningkatan ukuran sampel dapat meningkatkan power sehingga peluang mendeteksi efek yang benar-benar ada menjadi lebih besar. Namun, menurut saya, meningkatkan ukuran sampel juga perlu mempertimbangkan biaya, waktu, dan sumber daya yang tersedia. Peneliti perlu menentukan ukuran sampel yang cukup untuk mencapai tingkat power yang diinginkan tanpa melakukan pengumpulan data secara berlebihan. Dengan demikian, perencanaan penelitian perlu memperhatikan keseimbangan antara kemampuan mendeteksi efek dan efisiensi pelaksanaan penelitian.
+:::
+
 ---
 
-# Menafsirkan Hasil Uji dengan Bijak
+## Menafsirkan Hasil Uji dengan Bijak
 
-## Signifikansi Statistik vs Signifikansi Praktis
+### Signifikansi Statistik vs Signifikansi Praktis
 
 Dengan sampel sangat besar, selisih yang **sangat kecil** pun menjadi "signifikan secara statistik".
 
@@ -357,7 +500,11 @@ kable(rbind(
 
 Selisih 0,2 gram per kemasan (0,08%) kemungkinan **tidak penting secara praktis**, meskipun signifikan secara statistik pada $n = 100.000$. Karena itu, selalu laporkan **besar efek** (selisih dan selang kepercayaannya), bukan hanya *p-value*.
 
-## Miskonsepsi tentang P-Value
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan perbandingan tersebut, terlihat bahwa ukuran sampel yang sangat besar dapat membuat perbedaan yang sangat kecil menjadi signifikan secara statistik. Namun, menurut saya, suatu hasil penelitian tidak cukup dinilai hanya berdasarkan signifikansi statistik. Kita juga perlu melihat apakah perbedaan yang ditemukan memiliki dampak nyata dan cukup penting untuk dipertimbangkan. Sebagai contoh, perbedaan berat sebesar 0,2 gram mungkin dapat terdeteksi secara statistik pada sampel yang sangat besar, tetapi belum tentu menimbulkan dampak berarti terhadap kualitas produk.
+:::
+
+### Miskonsepsi tentang P-Value
 
 | Pernyataan | Benar/Salah | Penjelasan |
 |:-----------|:-----------:|:-----------|
@@ -368,7 +515,7 @@ Selisih 0,2 gram per kemasan (0,08%) kemungkinan **tidak penting secara praktis*
 | "$p = 0{,}049$ dan $p = 0{,}051$ memberi bukti yang sangat berbeda." | **Salah** | Keduanya menunjukkan kekuatan bukti yang hampir sama |
 | "Jika $H_0$ benar, *p-value* kurang dari 0,05 terjadi sekitar 5% dari waktu." | **Benar** | Inilah makna $\alpha$ |
 
-## Bahaya Uji Berganda (P-Hacking)
+### Bahaya Uji Berganda (P-Hacking)
 
 Jika kita menguji **banyak** hipotesis sekaligus -- atau mencoba banyak cara analisis sampai ada yang "signifikan" -- peluang setidaknya satu kesalahan Tipe I melonjak.
 
@@ -397,9 +544,13 @@ sum(p20 <= 0.05 / 20)
 p.adjust(sort(p20)[1:3], method = "bonferroni", n = 20)
 ```
 
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, pengujian hipotesis yang dilakukan berulang kali tanpa perencanaan dapat meningkatkan kemungkinan ditemukannya hasil signifikan yang sebenarnya hanya terjadi secara kebetulan. Hal ini berbahaya karena peneliti mungkin hanya melaporkan hasil yang mendukung dugaan awal dan mengabaikan hasil lainnya. Oleh karena itu, hipotesis utama sebaiknya ditentukan sebelum analisis dilakukan dan pengujian berganda perlu disertai metode pengendalian kesalahan seperti koreksi Bonferroni.
+:::
+
 ---
 
-# Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS
+## Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS
 
 **Konteks:** Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu TSS (misalnya) **50 mg/L** untuk rata-rata bulanan. Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui $\sigma = 12$ mg/L.
 
@@ -409,7 +560,7 @@ tss <- round(rnorm(30, mean = 54, sd = 12), 1)
 round(c(n = length(tss), Mean = mean(tss), SD = sd(tss), Median = median(tss)), 2)
 ```
 
-## Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban Pembuktian?
+### Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban Pembuktian?
 
 Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis**:
 
@@ -418,7 +569,11 @@ Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis**:
 | **A** (praduga patuh) | $\mu \leq 50$ | $\mu > 50$ | Perusahaan dianggap patuh sampai ada bukti kuat melanggar |
 | **B** (praduga melanggar) | $\mu \geq 50$ | $\mu < 50$ | Perusahaan harus membuktikan dirinya patuh |
 
-## Langkah 2--4: Menjalankan Kedua Rumusan
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, penentuan hipotesis dalam kasus ini tidak hanya berkaitan dengan pemilihan rumus statistik, tetapi juga menyangkut prinsip kehati-hatian dalam mengambil keputusan. Apabila perusahaan dianggap patuh sampai terdapat bukti yang menunjukkan pelanggaran, terdapat kemungkinan pencemaran yang sebenarnya terjadi belum terdeteksi. Sebaliknya, apabila perusahaan harus membuktikan kepatuhannya, perlindungan terhadap lingkungan menjadi lebih diutamakan. Hal ini menunjukkan bahwa perumusan hipotesis perlu mempertimbangkan dampak dari setiap kemungkinan kesalahan terhadap pihak-pihak yang terlibat.
+:::
+
+### Langkah 2--4: Menjalankan Kedua Rumusan
 
 ```{r}
 kable(rbind(
@@ -427,7 +582,7 @@ kable(rbind(
 ), caption = "Data yang sama, dua rumusan hipotesis")
 ```
 
-## Langkah 5: Konsekuensi Kesalahan
+### Langkah 5: Konsekuensi Kesalahan
 
 | Rumusan | Kesalahan Tipe I | Kesalahan Tipe II |
 |:--------|:-----------------|:------------------|
@@ -441,7 +596,11 @@ power_kanan <- function(mu_benar, mu0, sigma, n, alpha = 0.05)
 round(c(Power_n30 = power_kanan(55, 50, 12, 30), Power_n60 = power_kanan(55, 50, 12, 60)), 3)
 ```
 
-## Pertanyaan Diskusi dan Jawaban
+::: {.callout-note title="Catatan Tambahan"}
+Dari kasus tersebut, saya memahami bahwa kesalahan dalam pengujian hipotesis dapat memberikan dampak yang cukup besar bagi kehidupan nyata. Apabila perusahaan yang sebenarnya melanggar dinyatakan patuh, dampaknya bukan hanya kesalahan dalam analisis statistik, tetapi juga berpotensi merugikan masyarakat dan lingkungan. Sebaliknya, apabila perusahaan yang sebenarnya patuh dinyatakan melanggar, perusahaan dapat menerima konsekuensi yang tidak adil. Oleh karena itu, pemilihan hipotesis dan tingkat signifikansi perlu mempertimbangkan konsekuensi dari setiap keputusan.
+:::
+
+### Pertanyaan Diskusi dan Jawaban
 
 **1. Apa kesimpulan rumusan A?**
 
@@ -461,9 +620,9 @@ Rumusan $H_0$ menentukan **siapa yang diuntungkan oleh keraguan**. Pilihan itu h
 
 ---
 
-# Latihan Mandiri
+## Latihan Mandiri
 
-## Latihan Utama: Umur Baterai Ponsel
+### Latihan Utama: Umur Baterai Ponsel
 
 **Konteks:** Produsen mengklaim baterai ponselnya bertahan **rata-rata 20 jam** pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, $\sigma = 2{,}5$ jam.
 
@@ -473,24 +632,24 @@ umur <- round(rnorm(40, mean = 19.3, sd = 2.5), 1)
 round(c(n = length(umur), Mean = mean(umur), SD = sd(umur)), 3)
 ```
 
-### Tugas 1: Rumuskan hipotesis
+#### **Tugas 1: Rumuskan hipotesis**
 
 Lembaga konsumen curiga umur baterai **kurang dari** yang diklaim.
 
 **Jawaban:** $H_0 : \mu \geq 20$ jam (klaim benar); $H_1 : \mu < 20$ jam (klaim berlebihan). Uji satu arah kiri.
 
-### Tugas 2: Hitung statistik uji, nilai kritis, dan *p-value* ($\alpha = 0{,}05$)
+#### **Tugas 2: Hitung statistik uji, nilai kritis, dan *p-value* ($\alpha = 0{,}05$)**
 
 ```{r}
 hasil_lat <- uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri")
 hasil_lat
 ```
 
-### Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks
+#### **Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks**
 
 **Jawaban:** statistik uji $z =$ `r hasil_lat$z` dengan *p-value* `r hasil_lat$p_value`. Karena p-value kurang dari 0,05, H0 ditolak: terdapat bukti yang cukup bahwa rata-rata umur baterai kurang dari 20 jam seperti yang diklaim.
 
-### Tugas 4: Bagaimana keputusannya jika $\alpha = 0{,}01$?
+#### **Tugas 4: Bagaimana keputusannya jika $\alpha = 0{,}01$?**
 
 ```{r}
 uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
@@ -498,11 +657,11 @@ uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 
 **Jawaban:** pada $\alpha = 0{,}01$ nilai kritisnya `r round(qnorm(0.01), 3)`, sehingga keputusannya menjadi **Gagal menolak H0**. Keputusan dapat berubah menurut $\alpha$ -- itulah sebabnya $\alpha$ harus ditetapkan **sebelum** melihat data, dan *p-value* sebaiknya dilaporkan apa adanya agar pembaca dapat menilai sendiri kekuatan buktinya.
 
-### Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini
+#### **Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini**
 
 **Jawaban:** **Tipe I** -- lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam (merugikan reputasi produsen). **Tipe II** -- lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari 20 jam (merugikan konsumen).
 
-### Tugas 6 (Tantangan): Power dan ukuran sampel
+#### **Tugas 6 (Tantangan): Power dan ukuran sampel**
 
 Hitung *power* uji ini untuk mendeteksi umur sebenarnya 19 jam, lalu tentukan $n$ agar *power*-nya 90%.
 
@@ -518,7 +677,11 @@ ceiling(((qnorm(0.95) + qnorm(0.90)) * 2.5 / 1)^2)   # n satu arah, power 90%
 
 **Jawaban:** dengan 40 unit, selisih 1 jam terdeteksi sekitar 81% dari waktu. Untuk *power* 90% dibutuhkan sekitar 54 unit.
 
-## Latihan Tambahan (Self-Check)
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, peningkatan ukuran sampel merupakan salah satu cara untuk meningkatkan power, tetapi keputusan tersebut perlu disesuaikan dengan tujuan dan kebutuhan penelitian. Jika perbedaan yang ingin dideteksi cukup penting bagi konsumen, penambahan jumlah unit pengujian dapat menjadi pilihan yang layak. Namun, peneliti juga perlu mempertimbangkan biaya pengujian dan sumber daya yang tersedia agar proses penelitian tetap efisien.
+:::
+
+### Latihan Tambahan (Self-Check)
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
 
@@ -561,7 +724,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ---
 
-# Kesalahan Umum dalam Uji Hipotesis
+## Kesalahan Umum dalam Uji Hipotesis
 
 1. **Menulis hipotesis tentang statistik sampel** ($H_0 : \bar{x} = 250$) -- hipotesis selalu tentang parameter.
 2. **Menaruh kesamaan di $H_1$** -- tanda $=, \leq, \geq$ selalu berada di $H_0$.
@@ -575,9 +738,13 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 10. **Hanya menulis "tolak $H_0$" tanpa kesimpulan dalam konteks** -- pembaca perlu tahu artinya bagi masalah nyata.
 11. **Mengabaikan konsekuensi dunia nyata saat merumuskan $H_0$** -- rumusan menentukan siapa yang diuntungkan oleh keraguan.
 
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, sebagian besar kesalahan dalam uji hipotesis sebenarnya dapat terjadi ketika seseorang hanya menghafal langkah perhitungan tanpa memahami makna di balik setiap tahap. Sebagai contoh, seseorang mungkin mampu menghitung p-value dengan benar, tetapi masih keliru ketika mengartikannya sebagai peluang bahwa H0 benar. Oleh karena itu, pemahaman terhadap konsep dasar perlu menjadi prioritas agar hasil perhitungan dapat diterjemahkan menjadi kesimpulan yang tepat.
+:::
+
 ---
 
-# Cheat Sheet: Fungsi R yang Digunakan
+## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
 |:-------|:---------|
@@ -595,7 +762,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ---
 
-# Glosarium Istilah
+## Glosarium Istilah
 
 | Istilah | Definisi Singkat |
 |:--------|:-----------------|
@@ -621,7 +788,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ---
 
-# Rangkuman dan Kesimpulan
+## Rangkuman dan Kesimpulan
 
 1. **Logika uji hipotesis** sama dengan pengadilan: asumsikan $H_0$ benar, lalu nilai seberapa mengejutkan data; tolak $H_0$ hanya jika bukti kuat.
 2. **Hipotesis** dinyatakan tentang parameter; $H_0$ selalu memuat kesamaan; arah uji ditentukan dari pertanyaan penelitian **sebelum** melihat data.
@@ -632,9 +799,13 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 **Jembatan ke sesi berikutnya:** hari ini kita memakai uji z dengan $\sigma$ diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang jauh lebih sering dijumpai -- $\sigma$ tidak diketahui -- dengan **uji t** satu sampel, dua sampel independen, dan berpasangan, beserta uji z dua sampel.
 
+::: {.callout-note title="Catatan Refleksi"}
+Setelah mempelajari materi ini, saya memahami bahwa uji hipotesis bukan hanya proses menentukan apakah suatu dugaan dapat diterima atau ditolak, tetapi juga proses mengevaluasi kekuatan bukti sebelum mengambil keputusan. Saya juga menyadari bahwa hasil yang signifikan secara statistik belum tentu memiliki dampak praktis yang besar, begitu pula hasil yang tidak signifikan belum tentu membuktikan bahwa suatu pengaruh tidak ada. Oleh karena itu, dalam melakukan analisis data, kita perlu memperhatikan perumusan hipotesis, tingkat signifikansi, power, ukuran efek, serta konsekuensi dari setiap keputusan yang diambil.
+:::
+
 ---
 
-# Referensi Pendukung
+## Referensi Pendukung
 
 Materi ini merangkum konsep dasar uji hipotesis (*fundamentals of hypothesis testing*) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
 

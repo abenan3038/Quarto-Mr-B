@@ -170,6 +170,22 @@
 }
 
 \makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
 \@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
 \makeatother
 \makeatletter
@@ -221,16 +237,16 @@
 \@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
 \makeatother
 \hypersetup{
-  pdftitle={P09},
+  pdftitle={Introduction to Statistics (SDT-1102)},
   pdfauthor={Afnan Nur Fakhru Arifin},
   pdflang={id},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
 
-\title{P09}
+\title{Introduction to Statistics (SDT-1102)}
 \author{Afnan Nur Fakhru Arifin}
-\date{2026-11-27}
+\date{2026-11-29}
 \begin{document}
 \frontmatter
 \maketitle
@@ -251,8 +267,9 @@
 
 Puji syukur kepada Tuhan Yang Maha Esa atas kesempatan untuk menyusun
 dokumen ini. Dokumen ini merupakan kumpulan catatan belajar mata kuliah
-\emph{Introduction to Statistics (SDT-1102)} yang saya susun ulang dalam
-format Quarto agar lebih mudah dibaca, dicari, dan diulang kembali.
+\textbf{Introduction to Statistics (SDT-1102)} yang saya susun ulang
+dalam format Quarto agar lebih mudah dibaca, dicari, dan diulang
+kembali.
 
 Materi di dalamnya bersumber dari modul praktikum perkuliahan beserta
 penjelasan, contoh kode R, dan latihan yang disampaikan pada setiap
@@ -296,10 +313,12 @@ Penulis
 
 \textbf{\href{https://www.linkedin.com/in/afnan-nur-fakhru-arifin-77776740b}{Afnan
 Nur Fakhru Arifin}} merupakan mahasiswa \textbf{Sains Data} di
-\textbf{Institut Teknologi Sains Bandung}. Beliau memiliki ketertarikan
+\textbf{Institut Teknologi Sains Bandung}. Memiliki ketertarikan
 mendalam pada teknologi, kecerdasan buatan (AI), dan analisis data
-terapan. Dokumen ini disusun sebagai catatan belajar selama menempuh
-perkuliahan, dan akan terus dikembangkan seiring bertambahnya materi.
+terapan, terutama pada bagaimana data dapat diolah menjadi pemahaman
+yang berguna untuk menjawab persoalan nyata. Selalu ingin berkembang,
+percaya diri, dan tidak takut mencoba hal baru, termasuk ketika harus
+mempelajari sesuatu dari nol.
 
 \section*{Ucapan Terima Kasih}\label{ucapan-terima-kasih}
 \addcontentsline{toc}{section}{Ucapan Terima Kasih}
@@ -322,9 +341,10 @@ berbagai pihak. Saya ingin mengucapkan terima kasih kepada:
   \textbf{Rekan-rekan} yang telah memberikan masukan, saran, dan kritik
   yang konstruktif.
 \item
-  Institusi, khususnya \textbf{\href{https://itsb.ac.id/}{ITSB}}, yang
-  telah menyediakan sumber daya dan fasilitas yang diperlukan selama
-  proses belajar dan penyusunan dokumen ini.
+  \textbf{Institusi}, khususnya
+  \textbf{\href{https://itsb.ac.id/}{ITSB}}, yang telah menyediakan
+  sumber daya dan fasilitas yang diperlukan selama proses belajar dan
+  penyusunan dokumen ini.
 \end{itemize}
 
 Saya berharap dokumen ini dapat bermanfaat bagi saya pribadi maupun
@@ -345,33 +365,59 @@ saran, silakan sampaikan melalui kontak di bawah ini.
 
 \bookmarksetup{startatroot}
 
-\chapter{Sampling Distribution dan
-Estimasi}\label{sampling-distribution-dan-estimasi}
+\chapter{Praktikum P09: Sampling Distribution dan
+Estimasi}\label{praktikum-p09-sampling-distribution-dan-estimasi}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{library}\NormalTok{(knitr)}
-\end{Highlighting}
-\end{Shaded}
+Afnan Nur Fakhru Arifin
+
+LinkedIn {\textbar{}} GitHub {\textbar{}} Email
+
+Mahasiswa Sains Data di Institut Teknologi Sains Bandung, dengan
+ketertarikan mendalam pada teknologi, kecerdasan buatan (AI), dan
+analisis data terapan.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \section{Pendahuluan}\label{pendahuluan}
 
-Program Studi: Data Science
+\textbf{Program Studi:} Data Science \textbf{Konteks Sesi:} Pertemuan 9
+-- Sampling Distribution dan Estimasi
 
-Konteks Sesi: Pertemuan 9 -- Sampling Distribution dan Estimasi
-
-Paruh pertama semester mengajarkan cara menggambarkan data. Mulai
-pertemuan ini, kita melangkah ke statistika inferensial: menarik
-kesimpulan tentang populasi dari satu sampel.
+Paruh pertama semester mengajarkan cara \textbf{menggambarkan} data.
+Mulai pertemuan ini, kita melangkah ke \textbf{statistika inferensial}:
+menarik kesimpulan tentang \textbf{populasi} dari \textbf{satu sampel}.
 
 Masalahnya, sejak Pertemuan 1 kita tahu bahwa statistik sampel
-berubah-ubah: sampel berbeda menghasilkan \(\bar{x}\) berbeda. Jika
-demikian, bagaimana kita bisa memercayai satu angka dari satu sampel?
-Jawabannya ada pada konsep terpenting dalam statistika inferensial:
-\emph{sampling distribution} -- distribusi dari sebuah statistik jika
-pengambilan sampel diulang berkali-kali. Dengan memahaminya, kita dapat
-menyatakan bukan hanya ``berapa taksirannya'', tetapi juga ``seberapa
-jauh taksiran itu mungkin meleset''.
+\textbf{berubah-ubah}: sampel berbeda menghasilkan \(\bar{x}\) berbeda.
+Jika demikian, bagaimana kita bisa mempercayai satu angka dari satu
+sampel? Jawabannya ada pada konsep terpenting dalam statistika
+inferensial: \textbf{\emph{sampling distribution}} -- distribusi dari
+sebuah statistik jika pengambilan sampel diulang berkali-kali. Dengan
+memahaminya, kita dapat menyatakan bukan hanya ``berapa taksirannya'',
+tetapi juga ``\textbf{seberapa jauh taksiran itu mungkin meleset}''.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut pemahaman saya, statistika inferensial menjadi penting karena
+dalam kehidupan nyata kita sering kali tidak memungkinkan untuk
+mengumpulkan data dari seluruh anggota populasi. Oleh karena itu, sampel
+digunakan sebagai perwakilan untuk memperoleh gambaran mengenai
+populasi. Namun, penggunaan sampel juga menimbulkan ketidakpastian
+karena hasil yang diperoleh mungkin berbeda apabila sampel yang diambil
+juga berbeda. Di sinilah distribusi sampling berperan untuk membantu
+memahami seberapa besar kemungkinan perbedaan tersebut.
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Pertanyaan Pemantik}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Jika dua peneliti mengambil sampel berbeda dari populasi yang sama,
+apakah hasil rata-ratanya pasti sama?
+
+Jawabannya tidak. Justru perbedaan hasil tersebut menjadi alasan kita
+mempelajari distribusi sampling.
+
+\end{tcolorbox}
 
 \subsection{Tujuan Pembelajaran}\label{tujuan-pembelajaran}
 
@@ -381,33 +427,33 @@ Setelah menyelesaikan praktikum ini, mahasiswa mampu:
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Membedakan distribusi populasi, distribusi sampel, dan distribusi
-  sampling.
+  Membedakan \textbf{distribusi populasi}, \textbf{distribusi sampel},
+  dan \textbf{distribusi sampling}.
 \item
-  Menjelaskan sifat distribusi sampling dari rata-rata sampel
-  (\(\bar{x}\)) dan proporsi sampel (\(\hat{p}\)).
+  Menjelaskan sifat distribusi sampling dari \textbf{rata-rata sampel}
+  (\(\bar{x}\)) dan \textbf{proporsi sampel} (\(\hat{p}\)).
 \item
-  Menjelaskan dan mendemonstrasikan \emph{Central Limit Theorem} (CLT)
+  Menjelaskan dan mendemonstrasikan \textbf{Central Limit Theorem (CLT)}
   serta pengaruh ukuran sampel.
 \item
-  Menghitung dan menafsirkan \emph{standard error} serta membedakannya
-  dari simpangan baku.
+  Menghitung dan menafsirkan \textbf{\emph{standard error}} serta
+  membedakannya dari simpangan baku.
 \item
-  Menghitung \emph{point estimate}, \emph{confidence interval} (untuk
-  mean dan proporsi), dan \emph{margin of error}, serta menafsirkannya
-  dengan benar.
+  Menghitung \textbf{\emph{point estimate}}, \textbf{\emph{confidence
+  interval}} (untuk mean dan proporsi), dan \textbf{\emph{margin of
+  error}}, serta menafsirkannya dengan benar.
 \item
-  Menentukan ukuran sampel minimum untuk mencapai \emph{margin of error}
-  tertentu.
+  Menentukan \textbf{ukuran sampel minimum} untuk mencapai \emph{margin
+  of error} tertentu.
 \end{enumerate}
 
 \subsection{Peta Alur Belajar}\label{peta-alur-belajar}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Tahap
@@ -422,7 +468,7 @@ Fokus
 \endlastfoot
 1 & Tiga Distribusi & Populasi, sampel, sampling \\
 2 & Distribusi Sampling Rata-rata & \(E(\bar{x}) = \mu\),
-\(SE = \frac{\sigma}{\sqrt{n}}\) \\
+\(SE = \sigma/\sqrt{n}\) \\
 3 & Central Limit Theorem & Bentuk distribusi sampling untuk berbagai
 populasi \\
 4 & Distribusi Sampling Proporsi & \(E(\hat{p}) = p\), syarat pendekatan
@@ -437,8 +483,12 @@ glosarium \\
 \end{longtable}
 }
 
+\begin{quote}
 Praktikum ini hanya menggunakan \textbf{base R} (tidak memerlukan
 instalasi paket tambahan).
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \section{Tiga Distribusi yang Harus
 Dibedakan}\label{tiga-distribusi-yang-harus-dibedakan}
@@ -477,6 +527,19 @@ Distribusi sampling adalah konsep \textbf{teoretis}: dalam praktik kita
 hanya memiliki satu sampel. Namun dengan simulasi kita dapat
 ``melihatnya''.
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, perbedaan paling mendasar dari ketiga distribusi tersebut
+terletak pada objek yang diamati. Distribusi populasi menggambarkan
+seluruh nilai individu, distribusi sampel menggambarkan sebagian
+individu yang terpilih, sedangkan distribusi sampling menggambarkan
+nilai statistik dari banyak sampel berulang. Hal ini menunjukkan bahwa
+satu sampel belum tentu mampu menggambarkan karakteristik populasi
+secara sempurna. Namun, dengan mengamati banyak kemungkinan sampel, kita
+dapat memahami pola ketidakpastian dari statistik yang digunakan.
+
+\end{tcolorbox}
+
 \subsection{Populasi Simulasi}\label{populasi-simulasi}
 
 Kita memakai populasi \textbf{20.000 mahasiswa} dengan variabel
@@ -485,6 +548,7 @@ yang sengaja dipilih jauh dari lonceng.
 
 \begin{Shaded}
 \begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(knitr)}
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{909}\NormalTok{)}
 \NormalTok{N }\OtherTok{\textless{}{-}} \DecValTok{20000}
 \NormalTok{populasi }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(}\FunctionTok{rgamma}\NormalTok{(N, }\AttributeTok{shape =} \DecValTok{2}\NormalTok{, }\AttributeTok{rate =} \FloatTok{0.4}\NormalTok{), }\DecValTok{2}\NormalTok{)   }\CommentTok{\# jam per hari}
@@ -515,7 +579,7 @@ yang sengaja dipilih jauh dari lonceng.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-3-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-2-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -598,6 +662,19 @@ dikalikan faktor \(\sqrt{\frac{N-n}{N-1}}\). Pada contoh ini
 \(n/N = 0{,}2\%\), sehingga koreksi dapat diabaikan.
 \end{quote}
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan hasil perbandingan, nilai rata-rata dan standard error dari
+simulasi memiliki hasil yang sangat mendekati perhitungan teori.
+Meskipun demikian, keduanya tidak harus menghasilkan angka yang
+benar-benar identik karena simulasi menggunakan pengambilan sampel
+secara acak. Menurut saya, hal ini menunjukkan bahwa semakin banyak
+simulasi yang dilakukan, hasilnya cenderung memberikan gambaran yang
+semakin mendekati perhitungan teori, meskipun tidak menjamin kesamaan
+sempurna.
+
+\end{tcolorbox}
+
 \subsection{Pengaruh Ukuran Sampel}\label{pengaruh-ukuran-sampel}
 
 \begin{Shaded}
@@ -616,7 +693,7 @@ dikalikan faktor \(\sqrt{\frac{N-n}{N-1}}\). Pada contoh ini
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-5-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-4-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -628,6 +705,19 @@ Kurva merah adalah distribusi normal dengan mean \(\mu\) dan SD
 \(\sigma/\sqrt{n}\). Semakin besar \(n\): (1) distribusi semakin
 \textbf{sempit}, dan (2) bentuknya semakin \textbf{mendekati normal}
 meskipun populasinya menjulur kanan.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan grafik, peningkatan ukuran sampel menyebabkan distribusi
+sampling menjadi semakin sempit. Artinya, rata-rata dari sampel yang
+berbeda cenderung berkumpul di sekitar rata-rata populasi. Namun,
+menurut saya, memperbesar ukuran sampel bukan berarti seluruh
+permasalahan penelitian dapat diselesaikan. Kualitas data dan metode
+pengambilan sampel tetap perlu diperhatikan karena jumlah sampel yang
+besar tidak menjamin bahwa sampel tersebut benar-benar mewakili
+populasi.
+
+\end{tcolorbox}
 
 \section{Central Limit Theorem (CLT)}\label{central-limit-theorem-clt}
 
@@ -672,7 +762,7 @@ Populasi}\label{demonstrasi-pada-tiga-bentuk-populasi}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-6-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-5-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -686,6 +776,20 @@ sampling \(\bar{x}\) untuk \(n = 2\), 5, dan 30. Populasi
 \textbf{bimodal} masih bergelombang pada \(n = 2\) tetapi lonceng pada
 \(n = 30\); populasi \textbf{menjulur kanan} membutuhkan \(n\) terbesar
 untuk menghilangkan kemencengannya.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut pemahaman saya, Central Limit Theorem bukan berarti data asli
+akan berubah menjadi distribusi normal ketika jumlah sampelnya
+diperbesar. CLT menjelaskan bahwa distribusi sampling dari rata-rata
+sampel akan cenderung mendekati distribusi normal ketika ukuran sampel
+cukup besar. Data populasi yang sangat menceng membutuhkan ukuran sampel
+lebih besar dikarenakan adanya nilai-nilai ekstrem atau
+ketidakseimbangan sebaran data yang lebih kuat. Oleh karena itu,
+dibutuhkan lebih banyak pengamatan agar rata-rata sampel menjadi lebih
+stabil dan distribusi sampling mendekati normal.
+
+\end{tcolorbox}
 
 \subsection{Seberapa Besar ``Cukup
 Besar''?}\label{seberapa-besar-cukup-besar}
@@ -766,6 +870,19 @@ orang) memiliki waktu layar di atas 5,5 jam jauh lebih besar:
 Individu sangat bervariasi, tetapi \textbf{rata-rata} dari banyak
 individu jauh lebih stabil.
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Dari hasil perhitungan, peluang seorang mahasiswa memiliki waktu layar
+lebih dari 5,5 jam sebesar 35,175\%, sedangkan peluang rata-rata waktu
+layar dari 40 mahasiswa melebihi angka tersebut hanya sekitar 19,13\%
+berdasarkan pendekatan CLT. Menurut saya, perbedaan ini menunjukkan
+bahwa nilai rata-rata dari sekelompok individu cenderung lebih stabil
+dibandingkan nilai individu secara terpisah. Hal ini terjadi karena
+variasi antarindividu menjadi lebih seimbang ketika dirangkum dalam
+bentuk rata-rata sampel.
+
+\end{tcolorbox}
+
 \section{Distribusi Sampling Proporsi
 Sampel}\label{distribusi-sampling-proporsi-sampel}
 
@@ -803,7 +920,7 @@ Bentuk & Mendekati normal jika \(np \geq 10\) \textbf{dan}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-10-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-9-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -814,6 +931,28 @@ Bentuk & Mendekati normal jika \(np \geq 10\) \textbf{dan}
 Dengan \(n = 20\) (\(np = 1{,}6\)), distribusi \(\hat{p}\) sangat
 menceng dan ``berbatang'' -- pendekatan normal buruk. Dengan \(n = 300\)
 (\(np = 24\)), pendekatan normal sangat baik.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, penggunaan pendekatan normal pada distribusi proporsi
+tidak bisa dilakukan secara sembarangan. Hal ini karena proporsi hanya
+memiliki dua kemungkinan kategori, seperti Ya dan Tidak. Jika jumlah
+sampel terlalu kecil atau salah satu kategori terlalu jarang ditemukan,
+distribusi proporsi dapat menjadi tidak simetris. Oleh karena itu,
+diperlukan jumlah pengamatan yang cukup agar pendekatan normal dapat
+memberikan hasil yang lebih masuk akal.
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Contoh}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Misalnya, survei terhadap 20 mahasiswa mengenai keterlambatan pembayaran
+UKT. Jika hampir seluruh mahasiswa menjawab Ya, distribusi proporsinya
+mungkin belum mendekati normal. Namun, dengan jumlah sampel yang lebih
+besar, pendekatan normal bisa menjadi lebih layak apabila syaratnya
+terpenuhi.
+
+\end{tcolorbox}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -885,6 +1024,19 @@ n & Rata\_SD\_sampel & Rata\_SE\_taksiran \\
 640 & 3.551 & 0.140 \\
 \end{longtable}
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut pemahaman saya, simpangan baku dan standard error sama-sama
+menggambarkan ukuran penyebaran, tetapi keduanya memiliki objek
+pengukuran yang berbeda. Simpangan baku menunjukkan seberapa beragam
+nilai antarindividu dalam suatu data, sedangkan standard error
+menunjukkan seberapa besar variasi suatu statistik apabila pengambilan
+sampel dilakukan berulang kali. Dengan demikian, data yang memiliki
+simpangan baku besar belum tentu menghasilkan standard error yang besar
+apabila ukuran sampelnya juga besar.
+
+\end{tcolorbox}
+
 \subsection{Hukum Akar Kuadrat}\label{hukum-akar-kuadrat}
 
 Karena \(SE \propto 1/\sqrt{n}\), untuk \textbf{membagi dua} SE
@@ -904,7 +1056,19 @@ menambah \(n\) dari 100 ke 400 memberi keuntungan yang sama dengan dari
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-12-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-11-1.pdf}}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan hukum akar kuadrat, untuk mengurangi standard error menjadi
+setengahnya, ukuran sampel harus ditingkatkan menjadi empat kali lipat.
+Menurut saya, hal ini menunjukkan bahwa peningkatan ketelitian
+penelitian tidak selalu mudah dilakukan karena membutuhkan tambahan
+responden, waktu, dan biaya. Oleh karena itu, peneliti perlu
+mempertimbangkan keseimbangan antara tingkat ketelitian yang diinginkan
+dengan sumber daya yang tersedia.
+
+\end{tcolorbox}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -932,6 +1096,19 @@ Parameter & \emph{Point estimate} & Penaksir tak bias? \\
 
 Kelemahan \emph{point estimate}: hampir pasti \textbf{tidak tepat sama}
 dengan parameter, dan tidak memberi tahu seberapa jauh melesetnya.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, point estimate memang dapat memberikan gambaran awal
+mengenai suatu parameter populasi, tetapi belum cukup untuk menunjukkan
+tingkat ketepatan hasil estimasi tersebut. Sebagai contoh, rata-rata
+pengeluaran mahasiswa sebesar Rp500.000 belum menjelaskan apakah nilai
+sebenarnya kemungkinan berada di sekitar Rp490.000 atau justru memiliki
+rentang yang jauh lebih luas. Oleh karena itu, confidence interval
+diperlukan untuk memberikan gambaran mengenai ketidakpastian dari hasil
+estimasi.
+
+\end{tcolorbox}
 
 \subsection{Confidence Interval (Selang
 Kepercayaan)}\label{confidence-interval-selang-kepercayaan}
@@ -992,7 +1169,7 @@ diambil dari \textbf{distribusi t} dengan derajat bebas \(df = n - 1\):
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-14-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-13-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1117,7 +1294,7 @@ berkali-kali, sekitar 95\% selang yang dihasilkan akan memuat \(\mu\).
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-20-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-19-1.pdf}}
 
 Garis merah adalah selang yang \textbf{gagal} memuat \(\mu\). Kita tidak
 pernah tahu apakah selang \emph{kita} termasuk yang merah -- tetapi kita
@@ -1148,6 +1325,19 @@ Benar (tafsiran paling tepat) \\
 ``95\% rata-rata sampel lain akan jatuh di selang ini.'' & Salah \\
 \end{longtable}
 }
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, kesalahan dalam memahami confidence interval dapat
+menyebabkan kesimpulan penelitian menjadi keliru. Confidence interval
+berfokus pada perkiraan parameter populasi, bukan pada persebaran nilai
+setiap individu. Sebagai contoh, apabila diperoleh confidence interval
+rata-rata waktu layar sebesar 3,95--5,88 jam, bukan berarti 95\%
+mahasiswa memiliki waktu layar dalam rentang tersebut. Rentang itu
+digunakan untuk memperkirakan rata-rata waktu layar seluruh populasi
+mahasiswa.
+
+\end{tcolorbox}
 
 \subsection{Faktor yang Memengaruhi Lebar
 Selang}\label{faktor-yang-memengaruhi-lebar-selang}
@@ -1276,6 +1466,15 @@ sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat
 yang salah.
 \end{quote}
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Selain jumlah sampel, keterwakilan populasi juga harus diperhatikan.
+Sampel yang sangat besar tetapi hanya berasal dari kelompok tertentu
+tetap berpotensi menghasilkan kesimpulan yang tidak mewakili populasi
+secara keseluruhan.
+
+\end{tcolorbox}
+
 \section{Studi Kasus Komprehensif: Survei Adopsi QRIS
 UMKM}\label{studi-kasus-komprehensif-survei-adopsi-qris-umkm}
 
@@ -1349,7 +1548,7 @@ Transaksi}\label{langkah-2-estimasi-rata-rata-nilai-transaksi}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-26-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-25-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1363,6 +1562,19 @@ Transaksi}\label{langkah-2-estimasi-rata-rata-nilai-transaksi}
      n   Mean Median     SE  Bawah   Atas 
    165 553685 472000  24623 505065 602304 
 \end{verbatim}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan hasil analisis, rata-rata nilai transaksi QRIS harian lebih
+besar dibandingkan mediannya. Menurut saya, hal ini menunjukkan bahwa
+terdapat kemungkinan sebagian UMKM memiliki nilai transaksi yang jauh
+lebih tinggi dibandingkan UMKM lainnya sehingga meningkatkan nilai
+rata-rata. Oleh karena itu, median dapat memberikan gambaran yang lebih
+representatif mengenai kondisi UMKM tipikal, sedangkan mean tetap
+diperlukan apabila tujuan analisis adalah memperkirakan total nilai
+transaksi.
+
+\end{tcolorbox}
 
 \subsection{Langkah 3: Apakah CLT Dapat Diandalkan di
 Sini?}\label{langkah-3-apakah-clt-dapat-diandalkan-di-sini}
@@ -1382,7 +1594,7 @@ untuk meniru distribusi sampling \(\bar{x}\).
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-28-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-1_files/figure-pdf/unnamed-chunk-27-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1398,6 +1610,28 @@ untuk meniru distribusi sampling \(\bar{x}\).
 Distribusi \emph{bootstrap} \(\bar{x}\) hampir berbentuk lonceng dan
 selang \emph{bootstrap} hampir sama dengan selang t. Dengan \(n = 165\)
 pengguna, CLT bekerja baik meskipun data individunya menceng.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Contoh}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Bayangkan kita hanya memiliki satu kantong kecil berisi 5 bola bernomor
+{[}10, 20, 30, 40, 50{]} dan tidak memiliki akses ke bola lain di luar
+kantong tersebut. Untuk mengetahui seberapa bervariasi nilai
+rata-ratanya apabila pengambilan dilakukan berulang kali, kantong
+tersebut diperlakukan sebagai tiruan populasi. Kita mengambil satu bola,
+mencatat angkanya, lalu mengembalikannya lagi ke dalam kantong sebelum
+pengambilan berikutnya hingga terkumpul 5 angka. Karena dilakukan dengan
+pengembalian, satu tarikan ulang dapat menghasilkan kombinasi seperti
+{[}20, 20, 40, 50, 50{]}, di mana ada angka yang terpilih lebih dari
+sekali dan ada yang tidak terpilih sama sekali. Proses pengambilan ulang
+dan perhitungan rata-rata ini kemudian diulang ribuan kali (seperti
+5.000 pengulangan pada kasus transaksi QRIS UMKM di atas) untuk melihat
+pola sebaran rata-ratanya. Dalam analisis ini, hasil distribusi
+bootstrap yang menyerupai kurva lonceng dan menghasilkan selang
+kepercayaan yang hampir sama dengan pendekatan t menunjukkan bahwa
+estimasi rata-rata tetap konsisten meskipun data transaksi individunya
+menjulur ke kanan.
+
+\end{tcolorbox}
 
 \subsection{Langkah 4: Merencanakan Survei
 Lanjutan}\label{langkah-4-merencanakan-survei-lanjutan}
@@ -1448,6 +1682,17 @@ Kita sudah memiliki taksiran \(\hat{p} \approx 0.66\) dari survei ini.
 Memakai \(p = 0{,}5\) lebih aman (menghasilkan \(n\) terbesar), tetapi
 dengan informasi sebelumnya kita dapat menghemat biaya. Perbedaannya
 kecil karena \(p(1-p)\) hampir datar di sekitar 0,5.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, penyampaian hasil survei tidak cukup hanya menggunakan
+persentase atau rata-rata. Informasi mengenai ukuran sampel dan
+confidence interval juga diperlukan agar pembaca dapat memahami tingkat
+ketidakpastian dari hasil penelitian. Dengan demikian, hasil survei
+tidak hanya memberikan angka, tetapi juga informasi mengenai seberapa
+jauh angka tersebut dapat dipercaya sebagai gambaran populasi.
+
+\end{tcolorbox}
 
 \section{Latihan Mandiri}\label{latihan-mandiri}
 
@@ -1559,6 +1804,18 @@ cukup besar (t kritis hanya sedikit di atas 1,96) dan \(s\) dekat dengan
 indikasi bahwa rata-rata pengisian mesin berbeda dari target -- yang
 dapat dikonfirmasi dengan uji hipotesis. Hasil sampel ini: 250 berada di
 luar selang z.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan hasil perhitungan, confidence interval 95\% untuk rata-rata
+berat kemasan tidak mencakup target 250 gram. Menurut saya, kondisi ini
+dapat menjadi indikasi awal bahwa proses pengisian mesin perlu
+dievaluasi karena rata-rata berat yang dihasilkan kemungkinan berbeda
+dari target yang ditetapkan. Namun, untuk memastikan apakah perbedaannya
+signifikan secara statistik, diperlukan pengujian lebih lanjut
+menggunakan uji hipotesis.
+
+\end{tcolorbox}
 
 \subsubsection{\texorpdfstring{\textbf{Tugas 6 (Tantangan): Ukuran
 sampel}}{Tugas 6 (Tantangan): Ukuran sampel}}\label{tugas-6-tantangan-ukuran-sampel}
@@ -1829,6 +2086,20 @@ data untuk meniru distribusi sampling \\
 Pertanyaan itulah inti uji hipotesis di Pertemuan 10: \(H_0\), \(H_1\),
 tingkat signifikansi, \emph{p-value}, dan kesalahan Tipe I dan II.
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Refleksi}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Setelah mempelajari materi ini, saya memahami bahwa statistika
+inferensial bukan hanya tentang menghitung nilai estimasi atau
+menentukan selang kepercayaan, tetapi juga tentang memahami
+ketidakpastian yang muncul ketika menggunakan sampel untuk menggambarkan
+populasi. Menurut saya, pemahaman terhadap distribusi sampling, CLT, dan
+standard error menjadi dasar penting sebelum melakukan estimasi. Selain
+itu, saya juga menyadari bahwa ketepatan hasil analisis tidak hanya
+ditentukan oleh banyaknya sampel, tetapi juga oleh bagaimana data
+tersebut dikumpulkan dan seberapa baik sampel mampu mewakili populasi.
+
+\end{tcolorbox}
+
 \section{Referensi Pendukung}\label{referensi-pendukung}
 
 Materi ini merangkum topik distribusi sampling dan estimasi
@@ -1855,17 +2126,135 @@ Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
 
 \bookmarksetup{startatroot}
 
-\chapter{Hypothesis Testing}\label{hypothesis-testing}
+\chapter{Praktikum P10: Konsep dan Uji
+Hipotesis}\label{praktikum-p10-konsep-dan-uji-hipotesis}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{library}\NormalTok{(knitr)}
-\end{Highlighting}
-\end{Shaded}
+Afnan Nur Fakhru Arifin
+
+LinkedIn {\textbar{}} GitHub {\textbar{}} Email
+
+Mahasiswa Sains Data di Institut Teknologi Sains Bandung, dengan
+ketertarikan mendalam pada teknologi, kecerdasan buatan (AI), dan
+analisis data terapan.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \section{Pendahuluan}\label{pendahuluan-1}
 
-\subsection{Logika Uji Hipotesis}\label{logika-uji-hipotesis}
+\textbf{Program Studi:} Data Science \textbf{Konteks Sesi:} Pertemuan 10
+-- Konsep dan Uji Hipotesis
+
+Dalam sidang pengadilan berlaku asas \textbf{praduga tak bersalah}:
+terdakwa dianggap tidak bersalah sampai jaksa menghadirkan bukti yang
+\textbf{cukup kuat} untuk meyakinkan hakim sebaliknya. Jika bukti kurang
+kuat, putusannya adalah ``tidak terbukti bersalah'' -- bukan ``terbukti
+tidak bersalah''. Hakim juga bisa keliru: menghukum orang yang tidak
+bersalah, atau membebaskan orang yang bersalah.
+
+Uji hipotesis bekerja dengan logika yang \textbf{persis sama}. Kita
+memulai dengan asumsi ``tidak ada efek/perbedaan'' (\(H_0\)), lalu
+bertanya: \textbf{jika asumsi itu benar, seberapa mengejutkan data yang
+kita peroleh?} Jika sangat mengejutkan, kita menolak asumsi tersebut.
+Pertemuan ini membangun kerangka konsepnya; Pertemuan 11--14
+menerapkannya pada berbagai uji.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut pemahaman saya, uji hipotesis bukanlah suatu metode yang dapat
+memberikan kepastian mutlak terhadap suatu dugaan, melainkan membantu
+kita mengambil keputusan berdasarkan bukti yang tersedia. Hal ini karena
+data yang digunakan berasal dari sampel sehingga masih terdapat
+kemungkinan terjadinya kesalahan dalam pengambilan keputusan. Oleh
+karena itu, hasil uji hipotesis perlu dipahami sebagai keputusan yang
+memiliki tingkat ketidakpastian, bukan sebagai kebenaran yang sepenuhnya
+pasti.
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Pertanyaan Pemantik}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Jika hasil pengamatan menunjukkan adanya perbedaan dari kondisi yang
+seharusnya, apakah kita bisa langsung menyimpulkan bahwa kondisi
+tersebut memang telah berubah?
+
+Belum tentu. Justru perbedaan tersebut menjadi alasan kita mempelajari
+uji hipotesis
+
+\end{tcolorbox}
+
+\subsection{Tujuan Pembelajaran}\label{tujuan-pembelajaran-1}
+
+Setelah menyelesaikan praktikum ini, mahasiswa mampu:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Merumuskan \textbf{hipotesis nol (\(H_0\))} dan \textbf{hipotesis
+  alternatif (\(H_1\))}, baik dua arah maupun satu arah.
+\item
+  Menjelaskan \textbf{tingkat signifikansi (\(\alpha\))},
+  \textbf{statistik uji}, \textbf{nilai kritis}, dan \textbf{daerah
+  penolakan}.
+\item
+  Menghitung dan menafsirkan \textbf{\emph{p-value}} dengan benar.
+\item
+  Mengambil \textbf{keputusan} (tolak \(H_0\) atau gagal menolak
+  \(H_0\)) dan menuliskan kesimpulan dalam konteks.
+\item
+  Menjelaskan \textbf{kesalahan Tipe I dan Tipe II},
+  \textbf{\emph{power}}, serta faktor yang memengaruhinya melalui
+  simulasi.
+\item
+  Membedakan \textbf{signifikansi statistik} dan \textbf{signifikansi
+  praktis}, serta mengenali penyalahgunaan \emph{p-value}.
+\end{enumerate}
+
+\subsection{Peta Alur Belajar}\label{peta-alur-belajar-1}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tahap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bagian
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fokus
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Logika Uji Hipotesis & Analogi pengadilan; ``seberapa
+mengejutkan?'' \\
+2 & Merumuskan Hipotesis & \(H_0\), \(H_1\); dua arah dan satu arah \\
+3 & Komponen Uji & \(\alpha\), statistik uji, nilai kritis,
+\emph{p-value} \\
+4 & Prosedur Lima Langkah & Contoh lengkap dua arah dan satu arah \\
+5 & Hubungan dengan CI & Uji dua arah vs selang kepercayaan \\
+6 & Kesalahan Tipe I dan II & Simulasi \(\alpha\), \(\beta\), dan
+\emph{power} \\
+7 & Menafsirkan dengan Bijak & Signifikansi praktis; miskonsepsi;
+\emph{p-hacking} \\
+8--9 & Studi Kasus \& Latihan Mandiri & Pemantauan kepatuhan baku
+mutu \\
+10--12 & Referensi Praktis & Kesalahan umum, \emph{cheat sheet} R,
+glosarium \\
+\end{longtable}
+}
+
+\begin{quote}
+Praktikum ini hanya menggunakan \textbf{base R} (tidak memerlukan
+instalasi paket tambahan).
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Logika Uji Hipotesis}\label{logika-uji-hipotesis}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1894,7 +2283,19 @@ Membebaskan orang bersalah & Kesalahan \textbf{Tipe II} \\
 \end{longtable}
 }
 
-\subsubsection{\texorpdfstring{\textbf{Ilustrasi: Apakah Mesin Pengisi
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, penggunaan hipotesis nol sebagai asumsi awal bertujuan
+agar suatu klaim tidak langsung dianggap benar hanya berdasarkan dugaan
+atau pengamatan terbatas. Kita perlu memiliki bukti yang cukup kuat
+sebelum menyatakan bahwa terdapat perbedaan atau perubahan. Prinsip ini
+membuat keputusan statistik menjadi lebih objektif karena kesimpulan
+didasarkan pada kekuatan bukti, bukan sekadar keinginan untuk
+membuktikan suatu dugaan.
+
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textbf{Ilustrasi: Apakah Mesin Pengisi
 Masih
 Tepat?}}{Ilustrasi: Apakah Mesin Pengisi Masih Tepat?}}\label{ilustrasi-apakah-mesin-pengisi-masih-tepat}
 
@@ -1909,6 +2310,7 @@ Jika mesin benar (\(\mu = 250\)), maka menurut CLT
 
 \begin{Shaded}
 \begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(knitr)}
 \NormalTok{mu0 }\OtherTok{\textless{}{-}} \DecValTok{250}\NormalTok{; sigma }\OtherTok{\textless{}{-}} \DecValTok{6}\NormalTok{; n }\OtherTok{\textless{}{-}} \DecValTok{36}\NormalTok{; xbar }\OtherTok{\textless{}{-}} \FloatTok{247.6}
 \NormalTok{se }\OtherTok{\textless{}{-}}\NormalTok{ sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)}
 
@@ -1921,7 +2323,7 @@ Jika mesin benar (\(\mu = 250\)), maka menurut CLT
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-2-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-1-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1938,13 +2340,23 @@ Jika mesin benar, rata-rata yang meleset \textbf{2,4 gram atau lebih}
 yang disebut \textbf{\emph{p-value}}. Karena sangat jarang, kita punya
 alasan kuat untuk meragukan bahwa mesin bekerja benar.
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan hasil simulasi, diperoleh p-value sekitar 0,01579. Artinya,
+apabila mesin sebenarnya bekerja dengan rata-rata pengisian 250 gram,
+kemungkinan memperoleh hasil sampel yang setidaknya sama ekstremnya
+dengan pengamatan tersebut relatif kecil. Namun, hal ini tidak secara
+otomatis membuktikan bahwa mesin pasti mengalami kerusakan. Hasil
+tersebut hanya memberikan bukti yang cukup kuat untuk meragukan asumsi
+awal sehingga pemeriksaan atau kalibrasi lebih lanjut perlu dilakukan.
+
+\end{tcolorbox}
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
+\section{Merumuskan Hipotesis}\label{merumuskan-hipotesis}
 
-\chapter{Merumuskan Hipotesis}\label{merumuskan-hipotesis}
-
-\section{Hipotesis Nol dan
+\subsection{Hipotesis Nol dan
 Alternatif}\label{hipotesis-nol-dan-alternatif}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -1979,7 +2391,7 @@ statistik sampel. Menulis ``\(H_0 : \bar{x} = 250\)'' adalah keliru,
 karena \(\bar{x}\) sudah kita ketahui.
 \end{quote}
 
-\section{Tiga Bentuk Hipotesis}\label{tiga-bentuk-hipotesis}
+\subsection{Tiga Bentuk Hipotesis}\label{tiga-bentuk-hipotesis}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2013,7 +2425,21 @@ kiri & ``Apakah umur baterai \textbf{kurang dari} klaim 20 jam?'' \\
 \end{longtable}
 }
 
-\section{Menerjemahkan Kalimat Menjadi
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, pemilihan bentuk hipotesis sangat menentukan arah analisis
+karena setiap bentuk pengujian memiliki fokus pertanyaan yang berbeda.
+Uji dua arah digunakan ketika kita ingin mengetahui apakah terdapat
+perbedaan tanpa menentukan arah tertentu, sedangkan uji satu arah
+digunakan ketika sejak awal kita memiliki dugaan yang lebih spesifik,
+seperti peningkatan atau penurunan. Oleh karena itu, pemilihan hipotesis
+tidak boleh dilakukan hanya untuk mendapatkan hasil yang signifikan,
+tetapi harus berdasarkan tujuan penelitian yang telah ditentukan sebelum
+data dianalisis.
+
+\end{tcolorbox}
+
+\subsection{Menerjemahkan Kalimat Menjadi
 Hipotesis}\label{menerjemahkan-kalimat-menjadi-hipotesis}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -2039,11 +2465,9 @@ uji dua arah.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
+\section{Komponen Uji Hipotesis}\label{komponen-uji-hipotesis}
 
-\chapter{Komponen Uji Hipotesis}\label{komponen-uji-hipotesis}
-
-\section{\texorpdfstring{Tingkat Signifikansi
+\subsection{\texorpdfstring{Tingkat Signifikansi
 (\(\alpha\))}{Tingkat Signifikansi (\textbackslash alpha)}}\label{tingkat-signifikansi-alpha}
 
 \(\alpha\) adalah \textbf{batas peluang kesalahan Tipe I} yang bersedia
@@ -2051,7 +2475,19 @@ kita tanggung -- peluang menolak \(H_0\) padahal \(H_0\) benar. Nilai
 yang umum: 0,05; 0,01; atau 0,10. \(\alpha\) \textbf{ditetapkan sebelum}
 data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
 
-\section{Statistik Uji}\label{statistik-uji}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, penentuan tingkat signifikansi sebelum analisis dilakukan
+merupakan langkah penting untuk menjaga objektivitas penelitian. Apabila
+nilai signifikansi baru ditentukan setelah melihat p-value, peneliti
+berpotensi memilih batas yang menguntungkan hasil penelitiannya sendiri.
+Hal tersebut dapat menyebabkan keputusan menjadi tidak objektif. Oleh
+karena itu, nilai α sebaiknya ditetapkan sejak awal dengan
+mempertimbangkan konsekuensi apabila terjadi kesalahan Tipe I.
+
+\end{tcolorbox}
+
+\subsection{Statistik Uji}\label{statistik-uji}
 
 Statistik uji mengukur \textbf{seberapa jauh} estimasi sampel dari nilai
 \(H_0\), dalam satuan \emph{standard error}:
@@ -2072,7 +2508,19 @@ Statistik uji mengukur \textbf{seberapa jauh} estimasi sampel dari nilai
 Rata-rata sampel berada 2.4 \emph{standard error} di bawah nilai yang
 diklaim.
 
-\section{Nilai Kritis dan Daerah
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan hasil perhitungan, diperoleh nilai statistik uji sebesar
+-2,4. Tanda negatif menunjukkan bahwa rata-rata sampel berada di bawah
+nilai yang diasumsikan dalam hipotesis nol. Sementara itu, besarnya
+nilai absolut menunjukkan seberapa jauh hasil pengamatan dari nilai
+hipotesis jika diukur menggunakan standard error. Menurut saya, semakin
+jauh nilai statistik uji dari nol, semakin tidak sesuai hasil pengamatan
+dengan kondisi yang diasumsikan dalam H0.
+
+\end{tcolorbox}
+
+\subsection{Nilai Kritis dan Daerah
 Penolakan}\label{nilai-kritis-dan-daerah-penolakan}
 
 \textbf{Nilai kritis} adalah batas yang memisahkan daerah ``tidak
@@ -2110,7 +2558,7 @@ uji.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-6-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-5-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2122,7 +2570,19 @@ Daerah merah adalah \textbf{daerah penolakan}, luasnya
 \(\alpha = 0{,}05\). Pada uji dua arah, \(\alpha\) dibagi dua ke kedua
 ekor.
 
-\section{P-Value}\label{p-value}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Perbedaan daerah penolakan pada uji dua arah dan satu arah menunjukkan
+bahwa keputusan statistik sangat bergantung pada pertanyaan yang ingin
+dijawab. Pada uji dua arah, kemungkinan perbedaan diperhatikan dari
+kedua sisi distribusi, sedangkan pada uji satu arah perhatian hanya
+diberikan pada satu sisi sesuai dugaan penelitian. Dengan demikian,
+penentuan arah pengujian harus dilakukan secara tepat karena dapat
+memengaruhi batas pengambilan keputusan.
+
+\end{tcolorbox}
+
+\subsection{P-Value}\label{p-value}
 
 \begin{quote}
 \textbf{\emph{P-value}} adalah peluang memperoleh statistik uji
@@ -2169,9 +2629,21 @@ Kiri & \(P(Z \leq z)\) \\
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-9-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-8-1.pdf}}
 
-\section{Keputusan: Dua Pendekatan yang
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, p-value yang semakin kecil menunjukkan bahwa data yang
+diperoleh semakin sulit dijelaskan apabila hipotesis nol benar. Namun,
+hal tersebut tidak otomatis berarti penelitian memiliki kualitas yang
+lebih baik atau efek yang ditemukan lebih besar. Nilai p-value juga
+dipengaruhi oleh ukuran sampel dan variasi data. Oleh karena itu,
+p-value perlu dipertimbangkan bersama ukuran efek dan selang kepercayaan
+agar hasil penelitian dapat dipahami secara lebih menyeluruh.
+
+\end{tcolorbox}
+
+\subsection{Keputusan: Dua Pendekatan yang
 Setara}\label{keputusan-dua-pendekatan-yang-setara}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -2226,9 +2698,7 @@ kecil untuk mendeteksinya.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Prosedur Lima Langkah}\label{prosedur-lima-langkah}
+\section{Prosedur Lima Langkah}\label{prosedur-lima-langkah}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2253,6 +2723,19 @@ Isi
 \end{longtable}
 }
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, tujuan akhir dari uji hipotesis bukan hanya memperoleh
+keputusan berupa menolak atau gagal menolak H0, tetapi juga menjelaskan
+arti keputusan tersebut terhadap permasalahan yang sedang diteliti.
+Sebagai contoh, keputusan menolak H0 pada kasus mesin pengisi kopi perlu
+diterjemahkan menjadi kesimpulan bahwa terdapat bukti perbedaan
+rata-rata berat pengisian dari target 250 gram. Dengan demikian, hasil
+analisis statistik dapat digunakan sebagai dasar pertimbangan untuk
+mengambil tindakan nyata.
+
+\end{tcolorbox}
+
 Kita bungkus perhitungan uji z satu sampel dalam sebuah fungsi agar
 dapat dipakai ulang.
 
@@ -2269,7 +2752,7 @@ dapat dipakai ulang.
 \end{Highlighting}
 \end{Shaded}
 
-\section{Contoh 1 (Dua Arah): Mesin Pengisi
+\subsection{Contoh 1 (Dua Arah): Mesin Pengisi
 Kopi}\label{contoh-1-dua-arah-mesin-pengisi-kopi}
 
 \begin{enumerate}
@@ -2310,7 +2793,7 @@ Kopi}\label{contoh-1-dua-arah-mesin-pengisi-kopi}
   dikalibrasi.
 \end{enumerate}
 
-\section{Contoh 2 (Satu Arah Kanan): Klaim Waktu
+\subsection{Contoh 2 (Satu Arah Kanan): Klaim Waktu
 Pengiriman}\label{contoh-2-satu-arah-kanan-klaim-waktu-pengiriman}
 
 Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya
@@ -2352,9 +2835,7 @@ ditentukan dari pertanyaan penelitian \textbf{sebelum} melihat data.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Hubungan Uji Dua Arah dan Selang
+\section{Hubungan Uji Dua Arah dan Selang
 Kepercayaan}\label{hubungan-uji-dua-arah-dan-selang-kepercayaan}
 
 Uji dua arah dengan taraf \(\alpha\) \textbf{setara} dengan memeriksa
@@ -2396,14 +2877,26 @@ Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan
 pengisian kemungkinan antara 245.6 dan 249.6 gram, sehingga
 kekurangannya kemungkinan antara 0.4 dan 4.4 gram per kemasan.
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, penggunaan confidence interval memberikan informasi yang
+lebih lengkap dibandingkan hanya menyampaikan keputusan uji hipotesis.
+Uji hipotesis membantu menentukan apakah terdapat bukti yang cukup untuk
+menolak suatu klaim, sedangkan confidence interval memberikan gambaran
+mengenai rentang nilai parameter yang masih masuk akal berdasarkan data.
+Dalam kasus mesin kopi, kita tidak hanya mengetahui bahwa rata-rata
+pengisian berbeda dari 250 gram, tetapi juga memperoleh gambaran bahwa
+rata-rata pengisian diperkirakan berada pada rentang 245,64 hingga
+249,56 gram.
+
+\end{tcolorbox}
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Kesalahan Tipe I, Tipe II, dan
+\section{Kesalahan Tipe I, Tipe II, dan
 Power}\label{kesalahan-tipe-i-tipe-ii-dan-power}
 
-\section{Tabel Keputusan}\label{tabel-keputusan}
+\subsection{Tabel Keputusan}\label{tabel-keputusan}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2460,7 +2953,20 @@ lebih baik \\
 \end{longtable}
 }
 
-\section{\texorpdfstring{Simulasi: Kesalahan Tipe I Terjadi Sekitar
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, kesalahan Tipe I dan Tipe II sama-sama perlu diperhatikan
+karena keduanya dapat menimbulkan kerugian, meskipun dampaknya berbeda.
+Kesalahan Tipe I terjadi ketika kita menyimpulkan terdapat suatu efek
+atau perbedaan padahal sebenarnya tidak ada, sedangkan kesalahan Tipe II
+terjadi ketika kita gagal mendeteksi efek yang sebenarnya ada. Dalam
+penerapannya, peneliti perlu mempertimbangkan jenis kesalahan mana yang
+memiliki konsekuensi lebih besar agar keputusan yang diambil tidak hanya
+tepat secara statistik, tetapi juga tepat secara praktis.
+
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{Simulasi: Kesalahan Tipe I Terjadi Sekitar
 \(\alpha\) dari
 Waktu}{Simulasi: Kesalahan Tipe I Terjadi Sekitar \textbackslash alpha dari Waktu}}\label{simulasi-kesalahan-tipe-i-terjadi-sekitar-alpha-dari-waktu}
 
@@ -2491,13 +2997,25 @@ Jika mesin \textbf{benar-benar} tepat (\(\mu = 250\)) dan kita menguji
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-16-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-15-1.pdf}}
 
 Ketika \(H_0\) benar, \emph{p-value} tersebar \textbf{merata} antara 0
 dan 1; sekitar 5\% di antaranya jatuh di bawah 0,05 murni karena
 kebetulan. Itulah makna \(\alpha\).
 
-\section{Simulasi: Kesalahan Tipe II dan
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan hasil simulasi, proporsi kesalahan Tipe I sebesar 0,0482
+atau sekitar 4,82\%, mendekati tingkat signifikansi yang ditetapkan
+sebesar 5\%. Menurut saya, hal ini menunjukkan bahwa penggunaan uji
+hipotesis tidak dapat sepenuhnya menghilangkan kemungkinan kesalahan.
+Bahkan ketika kondisi sebenarnya sesuai dengan H0, masih terdapat
+kemungkinan hasil sampel jatuh ke daerah penolakan akibat variasi acak
+dalam pengambilan sampel.
+
+\end{tcolorbox}
+
+\subsection{Simulasi: Kesalahan Tipe II dan
 Power}\label{simulasi-kesalahan-tipe-ii-dan-power}
 
 Sekarang anggap mesin \textbf{benar-benar} mengisi rata-rata 248 gram
@@ -2530,7 +3048,20 @@ Dengan \(n = 36\), uji hanya mendeteksi selisih 2 gram sekitar 52\% dari
 waktu; sekitar 48\% dari waktu mesin yang salah setel \textbf{lolos}
 (kesalahan Tipe II).
 
-\section{Kurva Power: Faktor yang
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Dari hasil simulasi, diperoleh power sekitar 50,78\%, yang berarti
+pengujian hanya mampu mendeteksi perbedaan rata-rata sebesar 2 gram
+sekitar separuh dari keseluruhan pengujian yang dilakukan ketika kondisi
+tersebut benar-benar terjadi. Menurut saya, nilai ini menunjukkan bahwa
+ukuran sampel sebanyak 36 kemasan belum cukup kuat untuk mendeteksi
+perbedaan tersebut secara konsisten. Akibatnya, masih terdapat
+kemungkinan yang cukup besar bahwa mesin yang sebenarnya mengalami
+penyimpangan tidak berhasil terdeteksi.
+
+\end{tcolorbox}
+
+\subsection{Kurva Power: Faktor yang
 Memengaruhi}\label{kurva-power-faktor-yang-memengaruhi}
 
 \begin{Shaded}
@@ -2547,7 +3078,7 @@ Memengaruhi}\label{kurva-power-faktor-yang-memengaruhi}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-18-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-2_files/figure-pdf/unnamed-chunk-17-1.pdf}}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2597,14 +3128,25 @@ Konvensi yang umum dipakai: rancang studi agar \emph{power} minimal
 [1] 71
 \end{verbatim}
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan grafik, peningkatan ukuran sampel dapat meningkatkan power
+sehingga peluang mendeteksi efek yang benar-benar ada menjadi lebih
+besar. Namun, menurut saya, meningkatkan ukuran sampel juga perlu
+mempertimbangkan biaya, waktu, dan sumber daya yang tersedia. Peneliti
+perlu menentukan ukuran sampel yang cukup untuk mencapai tingkat power
+yang diinginkan tanpa melakukan pengumpulan data secara berlebihan.
+Dengan demikian, perencanaan penelitian perlu memperhatikan keseimbangan
+antara kemampuan mendeteksi efek dan efisiensi pelaksanaan penelitian.
+
+\end{tcolorbox}
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Menafsirkan Hasil Uji dengan
+\section{Menafsirkan Hasil Uji dengan
 Bijak}\label{menafsirkan-hasil-uji-dengan-bijak}
 
-\section{Signifikansi Statistik vs Signifikansi
+\subsection{Signifikansi Statistik vs Signifikansi
 Praktis}\label{signifikansi-statistik-vs-signifikansi-praktis}
 
 Dengan sampel sangat besar, selisih yang \textbf{sangat kecil} pun
@@ -2641,7 +3183,22 @@ secara praktis}, meskipun signifikan secara statistik pada
 \(n = 100.000\). Karena itu, selalu laporkan \textbf{besar efek}
 (selisih dan selang kepercayaannya), bukan hanya \emph{p-value}.
 
-\section{Miskonsepsi tentang P-Value}\label{miskonsepsi-tentang-p-value}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Berdasarkan perbandingan tersebut, terlihat bahwa ukuran sampel yang
+sangat besar dapat membuat perbedaan yang sangat kecil menjadi
+signifikan secara statistik. Namun, menurut saya, suatu hasil penelitian
+tidak cukup dinilai hanya berdasarkan signifikansi statistik. Kita juga
+perlu melihat apakah perbedaan yang ditemukan memiliki dampak nyata dan
+cukup penting untuk dipertimbangkan. Sebagai contoh, perbedaan berat
+sebesar 0,2 gram mungkin dapat terdeteksi secara statistik pada sampel
+yang sangat besar, tetapi belum tentu menimbulkan dampak berarti
+terhadap kualitas produk.
+
+\end{tcolorbox}
+
+\subsection{Miskonsepsi tentang
+P-Value}\label{miskonsepsi-tentang-p-value}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -2678,7 +3235,7 @@ hampir sama \\
 \end{longtable}
 }
 
-\section{Bahaya Uji Berganda
+\subsection{Bahaya Uji Berganda
 (P-Hacking)}\label{bahaya-uji-berganda-p-hacking}
 
 Jika kita menguji \textbf{banyak} hipotesis sekaligus -- atau mencoba
@@ -2745,11 +3302,21 @@ sebelum melihat data.
 [1] 0.766256 1.000000 1.000000
 \end{verbatim}
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, pengujian hipotesis yang dilakukan berulang kali tanpa
+perencanaan dapat meningkatkan kemungkinan ditemukannya hasil signifikan
+yang sebenarnya hanya terjadi secara kebetulan. Hal ini berbahaya karena
+peneliti mungkin hanya melaporkan hasil yang mendukung dugaan awal dan
+mengabaikan hasil lainnya. Oleh karena itu, hipotesis utama sebaiknya
+ditentukan sebelum analisis dilakukan dan pengujian berganda perlu
+disertai metode pengendalian kesalahan seperti koreksi Bonferroni.
+
+\end{tcolorbox}
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Studi Kasus Komprehensif: Kepatuhan Baku Mutu
+\section{Studi Kasus Komprehensif: Kepatuhan Baku Mutu
 TSS}\label{studi-kasus-komprehensif-kepatuhan-baku-mutu-tss}
 
 \textbf{Konteks:} Sebuah perusahaan membuang air olahan ke sungai dengan
@@ -2770,7 +3337,8 @@ panjang, simpangan baku pengukuran diketahui \(\sigma = 12\) mg/L.
  30.00  53.13  13.15  52.50 
 \end{verbatim}
 
-\section{Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban
+\subsection{Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung
+Beban
 Pembuktian?}\label{langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian}
 
 Ada dua cara merumuskan hipotesis, dan pilihannya \textbf{bukan sekadar
@@ -2803,7 +3371,21 @@ Perusahaan harus membuktikan dirinya patuh \\
 \end{longtable}
 }
 
-\section{Langkah 2--4: Menjalankan Kedua
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, penentuan hipotesis dalam kasus ini tidak hanya berkaitan
+dengan pemilihan rumus statistik, tetapi juga menyangkut prinsip
+kehati-hatian dalam mengambil keputusan. Apabila perusahaan dianggap
+patuh sampai terdapat bukti yang menunjukkan pelanggaran, terdapat
+kemungkinan pencemaran yang sebenarnya terjadi belum terdeteksi.
+Sebaliknya, apabila perusahaan harus membuktikan kepatuhannya,
+perlindungan terhadap lingkungan menjadi lebih diutamakan. Hal ini
+menunjukkan bahwa perumusan hipotesis perlu mempertimbangkan dampak dari
+setiap kemungkinan kesalahan terhadap pihak-pihak yang terlibat.
+
+\end{tcolorbox}
+
+\subsection{Langkah 2--4: Menjalankan Kedua
 Rumusan}\label{langkah-24-menjalankan-kedua-rumusan}
 
 \begin{Shaded}
@@ -2856,7 +3438,7 @@ B: H1 mu \textless{} 50 (patuh) & 1.4286 & -1.6449 & 0.92340 & Gagal
 menolak H0 \\
 \end{longtable}
 
-\section{Langkah 5: Konsekuensi
+\subsection{Langkah 5: Konsekuensi
 Kesalahan}\label{langkah-5-konsekuensi-kesalahan}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -2897,7 +3479,21 @@ Power_n30 Power_n60
     0.738     0.943 
 \end{verbatim}
 
-\section{Pertanyaan Diskusi dan
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Dari kasus tersebut, saya memahami bahwa kesalahan dalam pengujian
+hipotesis dapat memberikan dampak yang cukup besar bagi kehidupan nyata.
+Apabila perusahaan yang sebenarnya melanggar dinyatakan patuh, dampaknya
+bukan hanya kesalahan dalam analisis statistik, tetapi juga berpotensi
+merugikan masyarakat dan lingkungan. Sebaliknya, apabila perusahaan yang
+sebenarnya patuh dinyatakan melanggar, perusahaan dapat menerima
+konsekuensi yang tidak adil. Oleh karena itu, pemilihan hipotesis dan
+tingkat signifikansi perlu mempertimbangkan konsekuensi dari setiap
+keputusan.
+
+\end{tcolorbox}
+
+\subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban-1}
 
 \textbf{1. Apa kesimpulan rumusan A?}
@@ -2931,11 +3527,9 @@ secara terbuka.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
+\section{Latihan Mandiri}\label{latihan-mandiri-1}
 
-\chapter{Latihan Mandiri}\label{latihan-mandiri-1}
-
-\section{Latihan Utama: Umur Baterai
+\subsection{Latihan Utama: Umur Baterai
 Ponsel}\label{latihan-utama-umur-baterai-ponsel}
 
 \textbf{Konteks:} Produsen mengklaim baterai ponselnya bertahan
@@ -2955,17 +3549,17 @@ unit. Dari spesifikasi pengujian standar, \(\sigma = 2{,}5\) jam.
 40.000 19.160  2.086 
 \end{verbatim}
 
-\subsection{Tugas 1: Rumuskan
-hipotesis}\label{tugas-1-rumuskan-hipotesis}
+\subsubsection{\texorpdfstring{\textbf{Tugas 1: Rumuskan
+hipotesis}}{Tugas 1: Rumuskan hipotesis}}\label{tugas-1-rumuskan-hipotesis}
 
 Lembaga konsumen curiga umur baterai \textbf{kurang dari} yang diklaim.
 
 \textbf{Jawaban:} \(H_0 : \mu \geq 20\) jam (klaim benar);
 \(H_1 : \mu < 20\) jam (klaim berlebihan). Uji satu arah kiri.
 
-\subsection{\texorpdfstring{Tugas 2: Hitung statistik uji, nilai kritis,
-dan \emph{p-value}
-(\(\alpha = 0{,}05\))}{Tugas 2: Hitung statistik uji, nilai kritis, dan p-value (\textbackslash alpha = 0\{,\}05)}}\label{tugas-2-hitung-statistik-uji-nilai-kritis-dan-p-value-alpha-005}
+\subsubsection{\texorpdfstring{\textbf{Tugas 2: Hitung statistik uji,
+nilai kritis, dan \emph{p-value}
+(\(\alpha = 0{,}05\))}}{Tugas 2: Hitung statistik uji, nilai kritis, dan p-value (\textbackslash alpha = 0\{,\}05)}}\label{tugas-2-hitung-statistik-uji-nilai-kritis-dan-p-value-alpha-005}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2979,16 +3573,18 @@ dan \emph{p-value}
 1 -2.1251  -1.6449 0.01679  Tolak H0
 \end{verbatim}
 
-\subsection{Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam
-konteks}\label{tugas-3-ambil-keputusan-dan-tuliskan-kesimpulan-dalam-konteks}
+\subsubsection{\texorpdfstring{\textbf{Tugas 3: Ambil keputusan dan
+tuliskan kesimpulan dalam
+konteks}}{Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks}}\label{tugas-3-ambil-keputusan-dan-tuliskan-kesimpulan-dalam-konteks}
 
 \textbf{Jawaban:} statistik uji \(z =\) -2.1251 dengan \emph{p-value}
 0.01679. Karena p-value kurang dari 0,05, H0 ditolak: terdapat bukti
 yang cukup bahwa rata-rata umur baterai kurang dari 20 jam seperti yang
 diklaim.
 
-\subsection{\texorpdfstring{Tugas 4: Bagaimana keputusannya jika
-\(\alpha = 0{,}01\)?}{Tugas 4: Bagaimana keputusannya jika \textbackslash alpha = 0\{,\}01?}}\label{tugas-4-bagaimana-keputusannya-jika-alpha-001}
+\subsubsection{\texorpdfstring{\textbf{Tugas 4: Bagaimana keputusannya
+jika
+\(\alpha = 0{,}01\)?}}{Tugas 4: Bagaimana keputusannya jika \textbackslash alpha = 0\{,\}01?}}\label{tugas-4-bagaimana-keputusannya-jika-alpha-001}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3008,8 +3604,9 @@ ditetapkan \textbf{sebelum} melihat data, dan \emph{p-value} sebaiknya
 dilaporkan apa adanya agar pembaca dapat menilai sendiri kekuatan
 buktinya.
 
-\subsection{Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks
-ini}\label{tugas-5-jelaskan-kesalahan-tipe-i-dan-ii-dalam-konteks-ini}
+\subsubsection{\texorpdfstring{\textbf{Tugas 5: Jelaskan kesalahan Tipe
+I dan II dalam konteks
+ini}}{Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini}}\label{tugas-5-jelaskan-kesalahan-tipe-i-dan-ii-dalam-konteks-ini}
 
 \textbf{Jawaban:} \textbf{Tipe I} -- lembaga menyatakan klaim produsen
 berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam
@@ -3017,8 +3614,9 @@ berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam
 tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan
 kurang dari 20 jam (merugikan konsumen).
 
-\subsection{Tugas 6 (Tantangan): Power dan ukuran
-sampel}\label{tugas-6-tantangan-power-dan-ukuran-sampel}
+\subsubsection{\texorpdfstring{\textbf{Tugas 6 (Tantangan): Power dan
+ukuran
+sampel}}{Tugas 6 (Tantangan): Power dan ukuran sampel}}\label{tugas-6-tantangan-power-dan-ukuran-sampel}
 
 Hitung \emph{power} uji ini untuk mendeteksi umur sebenarnya 19 jam,
 lalu tentukan \(n\) agar \emph{power}-nya 90\%.
@@ -3048,7 +3646,19 @@ lalu tentukan \(n\) agar \emph{power}-nya 90\%.
 \textbf{Jawaban:} dengan 40 unit, selisih 1 jam terdeteksi sekitar 81\%
 dari waktu. Untuk \emph{power} 90\% dibutuhkan sekitar 54 unit.
 
-\section{Latihan Tambahan
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, peningkatan ukuran sampel merupakan salah satu cara untuk
+meningkatkan power, tetapi keputusan tersebut perlu disesuaikan dengan
+tujuan dan kebutuhan penelitian. Jika perbedaan yang ingin dideteksi
+cukup penting bagi konsumen, penambahan jumlah unit pengujian dapat
+menjadi pilihan yang layak. Namun, peneliti juga perlu mempertimbangkan
+biaya pengujian dan sumber daya yang tersedia agar proses penelitian
+tetap efisien.
+
+\end{tcolorbox}
+
+\subsection{Latihan Tambahan
 (Self-Check)}\label{latihan-tambahan-self-check-1}
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban
@@ -3138,9 +3748,7 @@ lebih baik? Apakah temuan itu meyakinkan dengan koreksi Bonferroni?
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Kesalahan Umum dalam Uji
+\section{Kesalahan Umum dalam Uji
 Hipotesis}\label{kesalahan-umum-dalam-uji-hipotesis}
 
 \begin{enumerate}
@@ -3180,11 +3788,21 @@ Hipotesis}\label{kesalahan-umum-dalam-uji-hipotesis}
   -- rumusan menentukan siapa yang diuntungkan oleh keraguan.
 \end{enumerate}
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Tambahan}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Menurut saya, sebagian besar kesalahan dalam uji hipotesis sebenarnya
+dapat terjadi ketika seseorang hanya menghafal langkah perhitungan tanpa
+memahami makna di balik setiap tahap. Sebagai contoh, seseorang mungkin
+mampu menghitung p-value dengan benar, tetapi masih keliru ketika
+mengartikannya sebagai peluang bahwa H0 benar. Oleh karena itu,
+pemahaman terhadap konsep dasar perlu menjadi prioritas agar hasil
+perhitungan dapat diterjemahkan menjadi kesimpulan yang tepat.
+
+\end{tcolorbox}
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Cheat Sheet: Fungsi R yang
+\section{Cheat Sheet: Fungsi R yang
 Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-1}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -3222,9 +3840,7 @@ otomatis \\
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Glosarium Istilah}\label{glosarium-istilah-1}
+\section{Glosarium Istilah}\label{glosarium-istilah-1}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -3280,9 +3896,7 @@ nyata \\
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-1}
+\section{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-1}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -3319,11 +3933,23 @@ nyata \\
 diketahui -- dengan \textbf{uji t} satu sampel, dua sampel independen,
 dan berpasangan, beserta uji z dua sampel.
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Catatan Refleksi}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Setelah mempelajari materi ini, saya memahami bahwa uji hipotesis bukan
+hanya proses menentukan apakah suatu dugaan dapat diterima atau ditolak,
+tetapi juga proses mengevaluasi kekuatan bukti sebelum mengambil
+keputusan. Saya juga menyadari bahwa hasil yang signifikan secara
+statistik belum tentu memiliki dampak praktis yang besar, begitu pula
+hasil yang tidak signifikan belum tentu membuktikan bahwa suatu pengaruh
+tidak ada. Oleh karena itu, dalam melakukan analisis data, kita perlu
+memperhatikan perumusan hipotesis, tingkat signifikansi, power, ukuran
+efek, serta konsekuensi dari setiap keputusan yang diambil.
+
+\end{tcolorbox}
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\bookmarksetup{startatroot}
-
-\chapter{Referensi Pendukung}\label{referensi-pendukung-1}
+\section{Referensi Pendukung}\label{referensi-pendukung-1}
 
 Materi ini merangkum konsep dasar uji hipotesis (\emph{fundamentals of
 hypothesis testing}) yang umum dibahas pada buku teks pengantar
@@ -3350,9 +3976,7 @@ pemahaman dengan merujuk pada:
 
 \bookmarksetup{startatroot}
 
-\chapter{Bab3}\label{bab3}
-
-\section{Praktikum}\label{praktikum}
+\chapter{P11}\label{p11}
 
 \bookmarksetup{startatroot}
 

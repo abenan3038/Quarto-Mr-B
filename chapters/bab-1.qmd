@@ -1,43 +1,100 @@
-# Sampling Distribution dan Estimasi
+# Praktikum P09: Sampling Distribution dan Estimasi
 
-```{r}
-library(knitr)
+::: {style="text-align:center;"}
+```{=html}
+<img class="zoom-img"
+     src="../images/author/Afnan.png"
+     style="width:250px;
+            height:250px;
+            border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;
+            margin:auto;" />
 ```
+
+<h3 class="zoom-text" style="margin-top:12px;">
+
+Afnan Nur Fakhru Arifin
+
+</h3>
+
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+
+<a class="zoom-link" href="https://www.linkedin.com/in/afnan-nur-fakhru-arifin-77776740b" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;"/>
+LinkedIn </a> [\|]{style="margin:0 6px;"}
+<a class="zoom-link" href="https://github.com/abenan3038" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+<img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;"/>
+GitHub </a> [\|]{style="margin:0 6px;"}
+<a class="zoom-link" href="mailto:gantengnan4@gmail.com"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;"/>
+Email </a>
+
+</p>
+
+```{=html}
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">
+```
+
+Mahasiswa <strong>Sains Data</strong> di <strong>Institut Teknologi
+Sains Bandung</strong>, dengan ketertarikan mendalam pada teknologi,
+kecerdasan buatan (AI), dan analisis data terapan.
+
+</p>
+:::
+
+------------------------------------------------------------------------
 
 ## Pendahuluan
 
-**Program Studi:** Data Science **Konteks Sesi:** Pertemuan 9 – Sampling Distribution dan Estimasi
+**Program Studi:** Data Science **Konteks Sesi:** Pertemuan 9 -- Sampling Distribution dan Estimasi
 
-Paruh pertama semester mengajarkan cara **menggambarkan** data. Mulai pertemuan ini, kita melangkah ke **statistika inferensial:** menarik kesimpulan tentang **populasi** dari **satu sampel**.
+Paruh pertama semester mengajarkan cara **menggambarkan** data. Mulai pertemuan ini, kita melangkah ke **statistika inferensial**: menarik kesimpulan tentang **populasi** dari **satu sampel**.
 
-Masalahnya, sejak Pertemuan 1 kita tahu bahwa statistik sampel **berubah-ubah:** sampel berbeda menghasilkan $\bar{x}$ berbeda. Jika demikian, bagaimana kita bisa memercayai satu angka dari satu sampel? Jawabannya ada pada konsep terpenting dalam statistika inferensial: ***sampling distribution*** – distribusi dari sebuah statistik jika pengambilan sampel diulang berkali-kali. Dengan memahaminya, kita dapat menyatakan bukan hanya "berapa taksirannya", tetapi juga "**seberapa jauh taksiran itu mungkin meleset**".
+Masalahnya, sejak Pertemuan 1 kita tahu bahwa statistik sampel **berubah-ubah**: sampel berbeda menghasilkan $\bar{x}$ berbeda. Jika demikian, bagaimana kita bisa mempercayai satu angka dari satu sampel? Jawabannya ada pada konsep terpenting dalam statistika inferensial: ***sampling distribution*** -- distribusi dari sebuah statistik jika pengambilan sampel diulang berkali-kali. Dengan memahaminya, kita dapat menyatakan bukan hanya "berapa taksirannya", tetapi juga "**seberapa jauh taksiran itu mungkin meleset**".
+
+::: {.callout-note title="Catatan Tambahan"}
+Menurut pemahaman saya, statistika inferensial menjadi penting karena dalam kehidupan nyata kita sering kali tidak memungkinkan untuk mengumpulkan data dari seluruh anggota populasi. Oleh karena itu, sampel digunakan sebagai perwakilan untuk memperoleh gambaran mengenai populasi. Namun, penggunaan sampel juga menimbulkan ketidakpastian karena hasil yang diperoleh mungkin berbeda apabila sampel yang diambil juga berbeda. Di sinilah distribusi sampling berperan untuk membantu memahami seberapa besar kemungkinan perbedaan tersebut.
+:::
+
+::: {.callout-tip title="Pertanyaan Pemantik"}
+Jika dua peneliti mengambil sampel berbeda dari populasi yang sama, apakah hasil rata-ratanya pasti sama?
+
+Jawabannya tidak. Justru perbedaan hasil tersebut menjadi alasan kita mempelajari distribusi sampling.
+:::
 
 ### Tujuan Pembelajaran
 
 Setelah menyelesaikan praktikum ini, mahasiswa mampu:
 
-1. Membedakan distribusi populasi, distribusi sampel, dan distribusi sampling.
-2. Menjelaskan sifat distribusi sampling dari rata-rata sampel ($\bar{x}$) dan proporsi sampel ($\hat{p}$).
-3. Menjelaskan dan mendemonstrasikan *Central Limit Theorem* (CLT) serta pengaruh ukuran sampel.
-4. Menghitung dan menafsirkan *standard error* serta membedakannya dari simpangan baku.
-5. Menghitung *point estimate*, *confidence interval* (untuk mean dan proporsi), dan *margin of error*, serta menafsirkannya dengan benar.
-6. Menentukan ukuran sampel minimum untuk mencapai *margin of error* tertentu.
+1. Membedakan **distribusi populasi**, **distribusi sampel**, dan **distribusi sampling**.
+2. Menjelaskan sifat distribusi sampling dari **rata-rata sampel** ($\bar{x}$) dan **proporsi sampel** ($\hat{p}$).
+3. Menjelaskan dan mendemonstrasikan **Central Limit Theorem (CLT)** serta pengaruh ukuran sampel.
+4. Menghitung dan menafsirkan ***standard error*** serta membedakannya dari simpangan baku.
+5. Menghitung ***point estimate***, ***confidence interval*** (untuk mean dan proporsi), dan ***margin of error***, serta menafsirkannya dengan benar.
+6. Menentukan **ukuran sampel minimum** untuk mencapai *margin of error* tertentu.
 
 ### Peta Alur Belajar
 
 | Tahap | Bagian | Fokus |
-|:----|:----|:----|
+|:------|:-------|:------|
 | 1 | Tiga Distribusi | Populasi, sampel, sampling |
-| 2 | Distribusi Sampling Rata-rata | $E(\bar{x}) = \mu$, $SE = \frac{\sigma}{\sqrt{n}}$ |
+| 2 | Distribusi Sampling Rata-rata | $E(\bar{x}) = \mu$, $SE = \sigma/\sqrt{n}$ |
 | 3 | Central Limit Theorem | Bentuk distribusi sampling untuk berbagai populasi |
 | 4 | Distribusi Sampling Proporsi | $E(\hat{p}) = p$, syarat pendekatan normal |
 | 5 | Standard Error | SE vs SD; hukum akar kuadrat |
 | 6 | Estimasi | *Point estimate*, CI (z dan t), *margin of error* |
 | 7 | Ukuran Sampel | Menentukan $n$ minimum |
-| 8–9 | Studi Kasus & Latihan Mandiri | Survei adopsi QRIS |
-| 10–12 | Referensi Praktis | Kesalahan umum, *cheat sheet* R, glosarium |
+| 8--9 | Studi Kasus & Latihan Mandiri | Survei adopsi QRIS |
+| 10--12 | Referensi Praktis | Kesalahan umum, *cheat sheet* R, glosarium |
 
-Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tambahan).
+> Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tambahan).
+
+---
 
 ## Tiga Distribusi yang Harus Dibedakan
 
@@ -49,11 +106,16 @@ Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tam
 
 Distribusi sampling adalah konsep **teoretis**: dalam praktik kita hanya memiliki satu sampel. Namun dengan simulasi kita dapat "melihatnya".
 
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, perbedaan paling mendasar dari ketiga distribusi tersebut terletak pada objek yang diamati. Distribusi populasi menggambarkan seluruh nilai individu, distribusi sampel menggambarkan sebagian individu yang terpilih, sedangkan distribusi sampling menggambarkan nilai statistik dari banyak sampel berulang. Hal ini menunjukkan bahwa satu sampel belum tentu mampu menggambarkan karakteristik populasi secara sempurna. Namun, dengan mengamati banyak kemungkinan sampel, kita dapat memahami pola ketidakpastian dari statistik yang digunakan.
+:::
+
 ### Populasi Simulasi
 
 Kita memakai populasi **20.000 mahasiswa** dengan variabel **waktu layar harian** (jam) yang **menjulur kanan** -- bentuk yang sengaja dipilih jauh dari lonceng.
 
 ```{r}
+library(knitr)
 set.seed(909)
 N <- 20000
 populasi <- round(rgamma(N, shape = 2, rate = 0.4), 2)   # jam per hari
@@ -103,6 +165,10 @@ Hasil simulasi hampir persis sama dengan teori.
 
 > **Koreksi populasi terhingga.** Rumus $\sigma/\sqrt{n}$ mengasumsikan populasi sangat besar dibanding sampel. Jika sampel mencapai lebih dari sekitar 5% populasi (tanpa pengembalian), SE dikalikan faktor $\sqrt{\frac{N-n}{N-1}}$. Pada contoh ini $n/N = 0{,}2\%$, sehingga koreksi dapat diabaikan.
 
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan hasil perbandingan, nilai rata-rata dan standard error dari simulasi memiliki hasil yang sangat mendekati perhitungan teori. Meskipun demikian, keduanya tidak harus menghasilkan angka yang benar-benar identik karena simulasi menggunakan pengambilan sampel secara acak. Menurut saya, hal ini menunjukkan bahwa semakin banyak simulasi yang dilakukan, hasilnya cenderung memberikan gambaran yang semakin mendekati perhitungan teori, meskipun tidak menjamin kesamaan sempurna.
+:::
+
 ### Pengaruh Ukuran Sampel
 
 ```{r}
@@ -122,6 +188,9 @@ par(mfrow = c(1, 1))
 
 Kurva merah adalah distribusi normal dengan mean $\mu$ dan SD $\sigma/\sqrt{n}$. Semakin besar $n$: (1) distribusi semakin **sempit**, dan (2) bentuknya semakin **mendekati normal** meskipun populasinya menjulur kanan.
 
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan grafik, peningkatan ukuran sampel menyebabkan distribusi sampling menjadi semakin sempit. Artinya, rata-rata dari sampel yang berbeda cenderung berkumpul di sekitar rata-rata populasi. Namun, menurut saya, memperbesar ukuran sampel bukan berarti seluruh permasalahan penelitian dapat diselesaikan. Kualitas data dan metode pengambilan sampel tetap perlu diperhatikan karena jumlah sampel yang besar tidak menjamin bahwa sampel tersebut benar-benar mewakili populasi.
+:::
 ## Central Limit Theorem (CLT)
 
 > **Central Limit Theorem.** Jika sampel acak berukuran $n$ diambil dari populasi **sembarang bentuk** dengan mean $\mu$ dan simpangan baku $\sigma$ (terhingga), maka untuk $n$ yang cukup besar, distribusi sampling $\bar{x}$ **mendekati normal**:
@@ -157,6 +226,10 @@ par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)
 ```
 
 Baris pertama adalah populasi; baris berikutnya adalah distribusi sampling $\bar{x}$ untuk $n = 2$, 5, dan 30. Populasi **seragam** sudah tampak lonceng pada $n = 5$; populasi **bimodal** masih bergelombang pada $n = 2$ tetapi lonceng pada $n = 30$; populasi **menjulur kanan** membutuhkan $n$ terbesar untuk menghilangkan kemencengannya.
+
+::: {.callout-note title="Catatan Tambahan"}
+Menurut pemahaman saya, Central Limit Theorem bukan berarti data asli akan berubah menjadi distribusi normal ketika jumlah sampelnya diperbesar. CLT menjelaskan bahwa distribusi sampling dari rata-rata sampel akan cenderung mendekati distribusi normal ketika ukuran sampel cukup besar. Data populasi yang sangat menceng membutuhkan ukuran sampel lebih besar dikarenakan adanya nilai-nilai ekstrem atau ketidakseimbangan sebaran data yang lebih kuat. Oleh karena itu, dibutuhkan lebih banyak pengamatan agar rata-rata sampel menjadi lebih stabil dan distribusi sampling mendekati normal.
+:::
 
 ### Seberapa Besar "Cukup Besar"?
 
@@ -199,6 +272,10 @@ mean(populasi > 5.5)
 
 Individu sangat bervariasi, tetapi **rata-rata** dari banyak individu jauh lebih stabil.
 
+::: {.callout-note title="Catatan Tambahan"}
+Dari hasil perhitungan, peluang seorang mahasiswa memiliki waktu layar lebih dari 5,5 jam sebesar 35,175%, sedangkan peluang rata-rata waktu layar dari 40 mahasiswa melebihi angka tersebut hanya sekitar 19,13% berdasarkan pendekatan CLT. Menurut saya, perbedaan ini menunjukkan bahwa nilai rata-rata dari sekelompok individu cenderung lebih stabil dibandingkan nilai individu secara terpisah. Hal ini terjadi karena variasi antarindividu menjadi lebih seimbang ketika dirangkum dalam bentuk rata-rata sampel.
+:::
+
 ## Distribusi Sampling Proporsi Sampel
 
 Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah proporsi sampel $\hat{p} = x/n$.
@@ -226,6 +303,14 @@ par(mfrow = c(1, 1))
 
 Dengan $n = 20$ ($np = 1{,}6$), distribusi $\hat{p}$ sangat menceng dan "berbatang" -- pendekatan normal buruk. Dengan $n = 300$ ($np = 24$), pendekatan normal sangat baik.
 
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, penggunaan pendekatan normal pada distribusi proporsi tidak bisa dilakukan secara sembarangan. Hal ini karena proporsi hanya memiliki dua kemungkinan kategori, seperti Ya dan Tidak. Jika jumlah sampel terlalu kecil atau salah satu kategori terlalu jarang ditemukan, distribusi proporsi dapat menjadi tidak simetris. Oleh karena itu, diperlukan jumlah pengamatan yang cukup agar pendekatan normal dapat memberikan hasil yang lebih masuk akal.
+:::
+
+::: {.callout-tip title="Contoh"}
+Misalnya, survei terhadap 20 mahasiswa mengenai keterlambatan pembayaran UKT. Jika hampir seluruh mahasiswa menjawab Ya, distribusi proporsinya mungkin belum mendekati normal. Namun, dengan jumlah sampel yang lebih besar, pendekatan normal bisa menjadi lebih layak apabila syaratnya terpenuhi.
+:::
+
 ---
 
 ## Standard Error
@@ -252,6 +337,10 @@ kable(t(sapply(n_besar, function(nn) {
                       round(sigma, 2), ", SE mengecil"))
 ```
 
+::: {.callout-note title="Catatan Tambahan"}
+Menurut pemahaman saya, simpangan baku dan standard error sama-sama menggambarkan ukuran penyebaran, tetapi keduanya memiliki objek pengukuran yang berbeda. Simpangan baku menunjukkan seberapa beragam nilai antarindividu dalam suatu data, sedangkan standard error menunjukkan seberapa besar variasi suatu statistik apabila pengambilan sampel dilakukan berulang kali. Dengan demikian, data yang memiliki simpangan baku besar belum tentu menghasilkan standard error yang besar apabila ukuran sampelnya juga besar.
+:::
+
 ### Hukum Akar Kuadrat
 
 Karena $SE \propto 1/\sqrt{n}$, untuk **membagi dua** SE dibutuhkan sampel **empat kali lipat**. Presisi semakin mahal: menambah $n$ dari 100 ke 400 memberi keuntungan yang sama dengan dari 400 ke 1.600.
@@ -265,6 +354,10 @@ points(c(100, 400), sigma / sqrt(c(100, 400)), pch = 16, col = "firebrick", cex 
 text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
      labels = paste0("n = ", c(100, 400), "\nSE = ", round(sigma / sqrt(c(100, 400)), 2)))
 ```
+
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan hukum akar kuadrat, untuk mengurangi standard error menjadi setengahnya, ukuran sampel harus ditingkatkan menjadi empat kali lipat. Menurut saya, hal ini menunjukkan bahwa peningkatan ketelitian penelitian tidak selalu mudah dilakukan karena membutuhkan tambahan responden, waktu, dan biaya. Oleh karena itu, peneliti perlu mempertimbangkan keseimbangan antara tingkat ketelitian yang diinginkan dengan sumber daya yang tersedia.
+:::
 
 ---
 
@@ -282,6 +375,10 @@ text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
 | $\sigma$ | $s$ | Sedikit bias (diabaikan dalam praktik) |
 
 Kelemahan *point estimate*: hampir pasti **tidak tepat sama** dengan parameter, dan tidak memberi tahu seberapa jauh melesetnya.
+
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, point estimate memang dapat memberikan gambaran awal mengenai suatu parameter populasi, tetapi belum cukup untuk menunjukkan tingkat ketepatan hasil estimasi tersebut. Sebagai contoh, rata-rata pengeluaran mahasiswa sebesar Rp500.000 belum menjelaskan apakah nilai sebenarnya kemungkinan berada di sekitar Rp490.000 atau justru memiliki rentang yang jauh lebih luas. Oleh karena itu, confidence interval diperlukan untuk memberikan gambaran mengenai ketidakpastian dari hasil estimasi.
+:::
 
 ### Confidence Interval (Selang Kepercayaan)
 
@@ -396,6 +493,10 @@ Garis merah adalah selang yang **gagal** memuat $\mu$. Kita tidak pernah tahu ap
 | "95% mahasiswa memiliki waktu layar antara 4,2 dan 5,7 jam." | Salah -- CI adalah tentang rata-rata, bukan individu |
 | "95% rata-rata sampel lain akan jatuh di selang ini." | Salah |
 
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, kesalahan dalam memahami confidence interval dapat menyebabkan kesimpulan penelitian menjadi keliru. Confidence interval berfokus pada perkiraan parameter populasi, bukan pada persebaran nilai setiap individu. Sebagai contoh, apabila diperoleh confidence interval rata-rata waktu layar sebesar 3,95–5,88 jam, bukan berarti 95% mahasiswa memiliki waktu layar dalam rentang tersebut. Rentang itu digunakan untuk memperkirakan rata-rata waktu layar seluruh populasi mahasiswa.
+:::
+
 ### Faktor yang Memengaruhi Lebar Selang
 
 | Faktor | Jika dinaikkan | Lebar selang |
@@ -438,6 +539,10 @@ Survei nasional dengan margin of error sekitar $\pm$ 3% memerlukan sekitar 1.000
 
 > **Ukuran sampel tidak menyembuhkan bias.** Rumus di atas hanya mengendalikan galat acak. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang salah.
 
+::: {.callout-note title="Catatan Tambahan"}
+Selain jumlah sampel, keterwakilan populasi juga harus diperhatikan. Sampel yang sangat besar tetapi hanya berasal dari kelompok tertentu tetap berpotensi menghasilkan kesimpulan yang tidak mewakili populasi secara keseluruhan.
+:::
+
 ## Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM
 
 **Konteks:** Dinas Koperasi ingin menaksir (1) proporsi UMKM kuliner yang menerima QRIS dan (2) rata-rata nilai transaksi QRIS harian per UMKM pengguna. Survei acak sederhana terhadap 250 UMKM dari daftar resmi menghasilkan data berikut.
@@ -475,6 +580,10 @@ round(c(n = length(nilai_trx), Mean = mean(nilai_trx), Median = median(nilai_trx
         SE = sd(nilai_trx) / sqrt(length(nilai_trx)), Bawah = ci_trx[1], Atas = ci_trx[2]))
 ```
 
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan hasil analisis, rata-rata nilai transaksi QRIS harian lebih besar dibandingkan mediannya. Menurut saya, hal ini menunjukkan bahwa terdapat kemungkinan sebagian UMKM memiliki nilai transaksi yang jauh lebih tinggi dibandingkan UMKM lainnya sehingga meningkatkan nilai rata-rata. Oleh karena itu, median dapat memberikan gambaran yang lebih representatif mengenai kondisi UMKM tipikal, sedangkan mean tetap diperlukan apabila tujuan analisis adalah memperkirakan total nilai transaksi.
+:::
+
 ### Langkah 3: Apakah CLT Dapat Diandalkan di Sini?
 
 Datanya **menjulur kanan**. Kita periksa dengan *bootstrap*: mengambil ulang sampel (dengan pengembalian) dari data kita sendiri untuk meniru distribusi sampling $\bar{x}$.
@@ -493,6 +602,12 @@ round(quantile(boot_mean, c(0.025, 0.975)))   # selang bootstrap persentil 95%
 ```
 
 Distribusi *bootstrap* $\bar{x}$ hampir berbentuk lonceng dan selang *bootstrap* hampir sama dengan selang t. Dengan $n = 165$ pengguna, CLT bekerja baik meskipun data individunya menceng.
+
+
+::: {.callout-tip title="Contoh"}
+Bayangkan kita hanya memiliki satu kantong kecil berisi 5 bola bernomor [10, 20, 30, 40, 50] dan tidak memiliki akses ke bola lain di luar kantong tersebut. Untuk mengetahui seberapa bervariasi nilai rata-ratanya apabila pengambilan dilakukan berulang kali, kantong tersebut diperlakukan sebagai tiruan populasi. Kita mengambil satu bola, mencatat angkanya, lalu mengembalikannya lagi ke dalam kantong sebelum pengambilan berikutnya hingga terkumpul 5 angka. Karena dilakukan dengan pengembalian, satu tarikan ulang dapat menghasilkan kombinasi seperti [20, 20, 40, 50, 50], di mana ada angka yang terpilih lebih dari sekali dan ada yang tidak terpilih sama sekali.
+Proses pengambilan ulang dan perhitungan rata-rata ini kemudian diulang ribuan kali (seperti 5.000 pengulangan pada kasus transaksi QRIS UMKM di atas) untuk melihat pola sebaran rata-ratanya. Dalam analisis ini, hasil distribusi bootstrap yang menyerupai kurva lonceng dan menghasilkan selang kepercayaan yang hampir sama dengan pendekatan t menunjukkan bahwa estimasi rata-rata tetap konsisten meskipun data transaksi individunya menjulur ke kanan.
+:::
 
 ### Langkah 4: Merencanakan Survei Lanjutan
 
@@ -520,6 +635,11 @@ Tidak. Selang itu menaksir rata-rata populasi. Rentang nilai transaksi individu 
 **4. Mengapa ukuran sampel untuk proporsi tidak dihitung dengan $p = 0{,}5$?**
 
 Kita sudah memiliki taksiran $\hat{p} \approx 0.66$ dari survei ini. Memakai $p = 0{,}5$ lebih aman (menghasilkan $n$ terbesar), tetapi dengan informasi sebelumnya kita dapat menghemat biaya. Perbedaannya kecil karena $p(1-p)$ hampir datar di sekitar 0,5.
+
+
+::: {.callout-note title="Catatan Tambahan"}
+Menurut saya, penyampaian hasil survei tidak cukup hanya menggunakan persentase atau rata-rata. Informasi mengenai ukuran sampel dan confidence interval juga diperlukan agar pembaca dapat memahami tingkat ketidakpastian dari hasil penelitian. Dengan demikian, hasil survei tidak hanya memberikan angka, tetapi juga informasi mengenai seberapa jauh angka tersebut dapat dipercaya sebagai gambaran populasi.
+:::
 
 ## Latihan Mandiri
 
@@ -568,6 +688,11 @@ round(c(s = sd(berat), t_kritis = qt(0.975, 35), z_kritis = qnorm(0.975)), 3)
 
 **Jawaban:** Selang z dan selang t sangat mirip karena $n = 36$ cukup besar (t kritis hanya sedikit di atas 1,96) dan $s$ dekat dengan $\sigma$. Jika nilai 250 tidak berada di dalam selang, data memberi indikasi bahwa rata-rata pengisian mesin berbeda dari target -- yang dapat dikonfirmasi dengan uji hipotesis. Hasil sampel ini: 250 berada di luar selang z.
 
+
+::: {.callout-note title="Catatan Tambahan"}
+Berdasarkan hasil perhitungan, confidence interval 95% untuk rata-rata berat kemasan tidak mencakup target 250 gram. Menurut saya, kondisi ini dapat menjadi indikasi awal bahwa proses pengisian mesin perlu dievaluasi karena rata-rata berat yang dihasilkan kemungkinan berbeda dari target yang ditetapkan. Namun, untuk memastikan apakah perbedaannya signifikan secara statistik, diperlukan pengujian lebih lanjut menggunakan uji hipotesis.
+:::
+
 #### **Tugas 6 (Tantangan): Ukuran sampel**
 
 Berapa kemasan yang harus diambil agar margin of error CI 95% hanya $\pm$ 1 gram? Dan $\pm$ 0,5 gram?
@@ -601,7 +726,7 @@ p + c(-1, 1) * moe                            # 0.512 sampai 0.568
 
 **Soal C.** Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan `t.test()`.
 
-```{r} 
+```{r}
 ph <- c(6.8, 7.1, 6.9, 7.4, 7.0, 6.7, 7.2, 7.3, 6.9, 7.1)
 # Kunci jawaban:
 # x-bar = 7.04; s = 0.2171; SE = 0.0687; t(0.975, 9) = 2.262; MoE = 0.155
@@ -680,6 +805,10 @@ t.test(ph)$conf.int
 
 **Jembatan ke sesi berikutnya:** Tugas 2 latihan tadi bertanya, "jika mesin bekerja benar, seberapa jarang hasil seperti ini?" Pertanyaan itulah inti uji hipotesis di Pertemuan 10: $H_0$, $H_1$, tingkat signifikansi, *p-value*, dan kesalahan Tipe I dan II.
 
+::: {.callout-note title="Catatan Refleksi"}
+Setelah mempelajari materi ini, saya memahami bahwa statistika inferensial bukan hanya tentang menghitung nilai estimasi atau menentukan selang kepercayaan, tetapi juga tentang memahami ketidakpastian yang muncul ketika menggunakan sampel untuk menggambarkan populasi. Menurut saya, pemahaman terhadap distribusi sampling, CLT, dan standard error menjadi dasar penting sebelum melakukan estimasi. Selain itu, saya juga menyadari bahwa ketepatan hasil analisis tidak hanya ditentukan oleh banyaknya sampel, tetapi juga oleh bagaimana data tersebut dikumpulkan dan seberapa baik sampel mampu mewakili populasi.
+:::
+
 ## Referensi Pendukung
 
 Materi ini merangkum topik distribusi sampling dan estimasi (*sampling distributions* dan *confidence intervals*) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
@@ -688,4 +817,3 @@ Materi ini merangkum topik distribusi sampling dan estimasi (*sampling distribut
 - Buku teks pengantar statistika pada bab *Sampling Distributions* dan *Confidence Interval Estimation*.
 - Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall.
 - Dokumentasi resmi R: `?pnorm`, `?qnorm`, `?qt`, `?t.test`, `?replicate` (dapat diakses langsung di R/RStudio).
-

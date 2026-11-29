@@ -8,7 +8,7 @@ project:
     - assets/epub-reader.js
 
 book:
-  title: "Praktikum Statistika"
+  title: "Introduction to Statistics (SDT-1102)"
   author: "Afnan Nur Fakhru Arifin"
   date: today
   description: "Deskripsi singkat tentang buku"

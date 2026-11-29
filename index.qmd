@@ -6,7 +6,7 @@ description: "Deskripsi Singkat"
 
 # Kata Pengantar {.unnumbered}
 
-Puji syukur kepada Tuhan Yang Maha Esa atas kesempatan untuk menyusun dokumen ini. Dokumen ini merupakan kumpulan catatan belajar mata kuliah *Introduction to Statistics (SDT-1102)* yang saya susun ulang dalam format Quarto agar lebih mudah dibaca, dicari, dan diulang kembali.
+Puji syukur kepada Tuhan Yang Maha Esa atas kesempatan untuk menyusun dokumen ini. Dokumen ini merupakan kumpulan catatan belajar mata kuliah **Introduction to Statistics (SDT-1102)** yang saya susun ulang dalam format Quarto agar lebih mudah dibaca, dicari, dan diulang kembali.
 
 Materi di dalamnya bersumber dari modul praktikum perkuliahan beserta penjelasan, contoh kode R, dan latihan yang disampaikan pada setiap pertemuan. Seluruh hak atas materi tersebut tetap dimiliki oleh penyusun modul aslinya. Penyusunan ulang ini dilakukan semata-mata untuk keperluan belajar, dan di beberapa bagian saya menambahkan catatan pribadi sebagai bahan pendalaman.
 
@@ -22,24 +22,24 @@ Cikarang, November 2026
 
 Penulis
 
-# Penulis 
+## Penulis 
 
 ![Foto Afnan Nur Fakhru Arifin](images/author/Afnan.png){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
 
-**[Afnan Nur Fakhru Arifin](https://www.linkedin.com/in/afnan-nur-fakhru-arifin-77776740b)** merupakan mahasiswa **Sains Data** di **Institut Teknologi Sains Bandung**. Beliau memiliki ketertarikan mendalam pada teknologi, kecerdasan buatan (AI), dan analisis data terapan. Dokumen ini disusun sebagai catatan belajar selama menempuh perkuliahan, dan akan terus dikembangkan seiring bertambahnya materi.
+**[Afnan Nur Fakhru Arifin](https://www.linkedin.com/in/afnan-nur-fakhru-arifin-77776740b)** merupakan mahasiswa **Sains Data** di **Institut Teknologi Sains Bandung**. Memiliki ketertarikan mendalam pada teknologi, kecerdasan buatan (AI), dan analisis data terapan, terutama pada bagaimana data dapat diolah menjadi pemahaman yang berguna untuk menjawab persoalan nyata. Selalu ingin berkembang, percaya diri, dan tidak takut mencoba hal baru, termasuk ketika harus mempelajari sesuatu dari nol. 
 
-# Ucapan Terima Kasih 
+## Ucapan Terima Kasih 
 
 Penyusunan dokumen catatan belajar ini tidak terlepas dari dukungan berbagai pihak. Saya ingin mengucapkan terima kasih kepada:
 
 * **Bakti Siregar, M.Sc**, dosen pengampu mata kuliah *Pengantar Statistika*, yang telah menyusun dan membagikan modul praktikum sebagai sumber materi, serta membimbing selama perkuliahan.
 * **Keluarga** yang selalu memberikan dukungan moral dan semangat tanpa henti.
 * **Rekan-rekan** yang telah memberikan masukan, saran, dan kritik yang konstruktif.
-* Institusi, khususnya **[ITSB](https://itsb.ac.id/)**, yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses belajar dan penyusunan dokumen ini.
+* **Institusi**, khususnya **[ITSB](https://itsb.ac.id/)**, yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses belajar dan penyusunan dokumen ini.
 
 Saya berharap dokumen ini dapat bermanfaat bagi saya pribadi maupun rekan-rekan yang sedang mempelajari statistika. Semoga ilmu yang disampaikan dapat bermanfaat bagi semua.
 
-# Masukan & Saran 
+## Masukan & Saran 
 
 Dokumen catatan belajar ini masih terus dikembangkan, sehingga semua masukan dan tanggapan Anda sangat berarti untuk perbaikannya ke depan. Jika menemukan kesalahan penulisan, kekeliruan materi, atau memiliki saran, silakan sampaikan melalui kontak di bawah ini.
 
