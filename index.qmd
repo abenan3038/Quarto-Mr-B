@@ -1,7 +1,7 @@
 ---
 # title: "Kata Pengantar"
 author: "Afnan Nur Fakhru Arifin"
-description: "Deskripsi Singkat"
+description: "Catatan Belajar Mata Kuliah Pengantar Statistika"
 ---
 
 # Kata Pengantar {.unnumbered}

@@ -116,6 +116,14 @@ Kita memakai populasi **20.000 mahasiswa** dengan variabel **waktu layar harian*
 
 ```{r}
 library(knitr)
+# Palet warna bab ini (selaras dengan tema.css: teal, aksen jingga)
+pal <- list(teal = "#00707c", teal_tua = "#005660", teal_sedang = "#6bbcc6",
+            jingga = "#f2a93b", jingga_tua = "#e8890c", abu = "#8fb0b6")
+knit_hooks$set(par = function(before, options, envir) {
+  if (before && options$fig.show != "none")
+    par(col.main = pal$teal_tua, col.lab = "#3d5a5f", col.axis = "#3d5a5f", fg = "#7f9ea3")
+})
+opts_chunk$set(par = TRUE)
 set.seed(909)
 N <- 20000
 populasi <- round(rgamma(N, shape = 2, rate = 0.4), 2)   # jam per hari
@@ -130,11 +138,11 @@ satu_sampel <- sample(populasi, 40)
 banyak_rata <- replicate(10000, mean(sample(populasi, 40)))
 
 par(mfrow = c(1, 3))
-hist(populasi, breaks = 40, col = "#9ecae1", border = "white", main = "Populasi (N = 20.000)",
+hist(populasi, breaks = 40, col = pal$teal_sedang, border = "white", main = "Populasi (N = 20.000)",
      xlab = "Jam per hari", xlim = c(0, 20))
-hist(satu_sampel, breaks = 12, col = "#fdae6b", border = "white", main = "Satu sampel (n = 40)",
+hist(satu_sampel, breaks = 12, col = pal$jingga, border = "white", main = "Satu sampel (n = 40)",
      xlab = "Jam per hari", xlim = c(0, 20))
-hist(banyak_rata, breaks = 40, col = "#a1d99b", border = "white",
+hist(banyak_rata, breaks = 40, col = pal$teal, border = "white",
      main = "Sampling distribution x-bar", xlab = "Rata-rata sampel (n = 40)")
 par(mfrow = c(1, 1))
 ```
@@ -177,16 +185,16 @@ n_list <- c(5, 20, 80)
 par(mfrow = c(1, 3))
 for (nn in n_list) {
   rata <- replicate(5000, mean(sample(populasi, nn)))
-  hist(rata, breaks = 40, col = "#a1d99b", border = "white", xlim = c(1, 10), freq = FALSE,
+  hist(rata, breaks = 40, col = pal$teal, border = "white", xlim = c(1, 10), freq = FALSE,
        main = paste0("n = ", nn, "  (SE = ", round(sigma / sqrt(nn), 2), ")"),
        xlab = "Rata-rata sampel")
-  curve(dnorm(x, mu, sigma / sqrt(nn)), add = TRUE, col = "firebrick", lwd = 2)
-  abline(v = mu, lty = 2)
+  curve(dnorm(x, mu, sigma / sqrt(nn)), add = TRUE, col = pal$jingga_tua, lwd = 2)
+  abline(v = mu, lty = 2, col = pal$teal_tua)
 }
 par(mfrow = c(1, 1))
 ```
 
-Kurva merah adalah distribusi normal dengan mean $\mu$ dan SD $\sigma/\sqrt{n}$. Semakin besar $n$: (1) distribusi semakin **sempit**, dan (2) bentuknya semakin **mendekati normal** meskipun populasinya menjulur kanan.
+Kurva jingga adalah distribusi normal dengan mean $\mu$ dan SD $\sigma/\sqrt{n}$. Semakin besar $n$: (1) distribusi semakin **sempit**, dan (2) bentuknya semakin **mendekati normal** meskipun populasinya menjulur kanan.
 
 ::: {.callout-note title="Catatan Tambahan"}
 Berdasarkan grafik, peningkatan ukuran sampel menyebabkan distribusi sampling menjadi semakin sempit. Artinya, rata-rata dari sampel yang berbeda cenderung berkumpul di sekitar rata-rata populasi. Namun, menurut saya, memperbesar ukuran sampel bukan berarti seluruh permasalahan penelitian dapat diselesaikan. Kualitas data dan metode pengambilan sampel tetap perlu diperhatikan karena jumlah sampel yang besar tidak menjamin bahwa sampel tersebut benar-benar mewakili populasi.
@@ -212,13 +220,13 @@ ukuran <- c(2, 5, 30)
 
 par(mfrow = c(4, 3), mar = c(3, 3, 2.5, 1))
 for (nama in names(pop_bentuk)) {
-  hist(pop_bentuk[[nama]], breaks = 40, col = "#9ecae1", border = "white",
+  hist(pop_bentuk[[nama]], breaks = 40, col = pal$teal_sedang, border = "white",
        main = paste("Populasi:", nama), xlab = "", ylab = "")
 }
 for (nn in ukuran) {
   for (nama in names(pop_bentuk)) {
     rata <- replicate(3000, mean(sample(pop_bentuk[[nama]], nn)))
-    hist(rata, breaks = 35, col = "#a1d99b", border = "white",
+    hist(rata, breaks = 35, col = pal$teal, border = "white",
          main = paste0(nama, ", n = ", nn), xlab = "", ylab = "")
   }
 }
@@ -292,11 +300,11 @@ set.seed(5)
 par(mfrow = c(1, 3))
 for (nn in c(20, 60, 300)) {
   p_hat <- rbinom(5000, size = nn, prob = p_benar) / nn
-  hist(p_hat, breaks = seq(-0.005, 0.4, by = 0.01), col = "#fdae6b", border = "white",
+  hist(p_hat, breaks = seq(-0.005, 0.4, by = 0.01), col = pal$jingga, border = "white",
        freq = FALSE, xlim = c(0, 0.3),
        main = paste0("n = ", nn, ": np = ", nn * p_benar), xlab = "Proporsi sampel")
   curve(dnorm(x, p_benar, sqrt(p_benar * (1 - p_benar) / nn)), add = TRUE,
-        col = "firebrick", lwd = 2)
+        col = pal$teal_tua, lwd = 2)
 }
 par(mfrow = c(1, 1))
 ```
@@ -347,10 +355,10 @@ Karena $SE \propto 1/\sqrt{n}$, untuk **membagi dua** SE dibutuhkan sampel **emp
 
 ```{r}
 n_seq <- 10:1000
-plot(n_seq, sigma / sqrt(n_seq), type = "l", lwd = 2, col = "#4C72B0",
+plot(n_seq, sigma / sqrt(n_seq), type = "l", lwd = 2, col = pal$teal,
      xlab = "Ukuran sampel (n)", ylab = "Standard error",
      main = "SE Menurun Cepat di Awal, Lalu Melandai")
-points(c(100, 400), sigma / sqrt(c(100, 400)), pch = 16, col = "firebrick", cex = 1.3)
+points(c(100, 400), sigma / sqrt(c(100, 400)), pch = 16, col = pal$jingga_tua, cex = 1.3)
 text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
      labels = paste0("n = ", c(100, 400), "\nSE = ", round(sigma / sqrt(c(100, 400)), 2)))
 ```
@@ -407,11 +415,11 @@ Dalam praktik $\sigma$ hampir tidak pernah diketahui dan diganti $s$. Penggantia
 $$\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}}$$
 
 ```{r}
-curve(dnorm(x), -4, 4, lwd = 2, ylab = "Kepadatan", xlab = "Nilai",
+curve(dnorm(x), -4, 4, lwd = 2, col = pal$teal_tua, ylab = "Kepadatan", xlab = "Nilai",
       main = "Distribusi t Berekor Lebih Tebal dari Normal")
-curve(dt(x, df = 3), add = TRUE, lwd = 2, lty = 2, col = "firebrick")
-curve(dt(x, df = 10), add = TRUE, lwd = 2, lty = 3, col = "darkorange")
-legend("topright", bty = "n", lwd = 2, lty = c(1, 2, 3), col = c("black", "firebrick", "darkorange"),
+curve(dt(x, df = 3), add = TRUE, lwd = 2, lty = 2, col = pal$jingga_tua)
+curve(dt(x, df = 10), add = TRUE, lwd = 2, lty = 3, col = pal$teal_sedang)
+legend("topright", bty = "n", lwd = 2, lty = c(1, 2, 3), col = c(pal$teal_tua, pal$jingga_tua, pal$teal_sedang),
        legend = c("Normal baku (z)", "t, df = 3", "t, df = 10"))
 ```
 
@@ -479,11 +487,11 @@ memuat <- selang[, "bawah"] <= mu & selang[, "atas"] >= mu
 plot(NULL, xlim = range(selang), ylim = c(1, B), xlab = "Waktu layar (jam)", ylab = "Sampel ke-",
      main = paste0("100 Selang Kepercayaan 95%: ", sum(memuat), " memuat mu"))
 segments(selang[, "bawah"], 1:B, selang[, "atas"], 1:B,
-         col = ifelse(memuat, "grey50", "firebrick"), lwd = ifelse(memuat, 1, 2.5))
-abline(v = mu, col = "#4C72B0", lwd = 2)
+         col = ifelse(memuat, pal$abu, pal$jingga_tua), lwd = ifelse(memuat, 1, 2.5))
+abline(v = mu, col = pal$teal, lwd = 2)
 ```
 
-Garis merah adalah selang yang **gagal** memuat $\mu$. Kita tidak pernah tahu apakah selang *kita* termasuk yang merah -- tetapi kita tahu prosedurnya berhasil sekitar 95% dari waktu.
+Garis jingga adalah selang yang **gagal** memuat $\mu$. Kita tidak pernah tahu apakah selang *kita* termasuk yang jingga -- tetapi kita tahu prosedurnya berhasil sekitar 95% dari waktu.
 
 | Tafsiran | Benar/Salah |
 |:---------|:------------|
@@ -569,7 +577,7 @@ round(c(p_hat = p_hat_u, SE = se_u, Bawah = ci_u[1], Atas = ci_u[2]), 4)
 ### Langkah 2: Estimasi Rata-rata Nilai Transaksi
 
 ```{r}
-hist(nilai_trx / 1000, breaks = 25, col = "#4C72B0", border = "white",
+hist(nilai_trx / 1000, breaks = 25, col = pal$teal, border = "white",
      main = "Nilai Transaksi QRIS Harian (UMKM pengguna)", xlab = "Ribu Rp per hari",
      ylab = "Jumlah UMKM")
 ```
@@ -591,10 +599,10 @@ Datanya **menjulur kanan**. Kita periksa dengan *bootstrap*: mengambil ulang sam
 ```{r}
 set.seed(11)
 boot_mean <- replicate(5000, mean(sample(nilai_trx, replace = TRUE)))
-hist(boot_mean / 1000, breaks = 40, col = "#a1d99b", border = "white", freq = FALSE,
+hist(boot_mean / 1000, breaks = 40, col = pal$teal, border = "white", freq = FALSE,
      main = "Distribusi Bootstrap Rata-rata Nilai Transaksi", xlab = "Ribu Rp per hari")
 curve(dnorm(x, mean(nilai_trx) / 1000, sd(nilai_trx) / sqrt(length(nilai_trx)) / 1000),
-      add = TRUE, col = "firebrick", lwd = 2)
+      add = TRUE, col = pal$jingga_tua, lwd = 2)
 ```
 
 ```{r}

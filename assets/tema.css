@@ -1,0 +1,123 @@
+/* Tema "Data Lab": teal, bersih, nuansa teknologi tipis.
+   Muat SETELAH style.css di _quarto.yml. */
+:root {
+  --teal: #00707c;
+  --teal-tua: #005660;
+  --teal-muda: #e3f6f8;
+  --sb-kanan: #d3edf0;   /* warna sidebar kanan (Daftar Isi) */
+  --aksen: #f2a93b;
+  --teks: #1f2d30;
+}
+
+body { background: #fcfdfd; color: var(--teks); text-align: left; line-height: 1.7; }
+main.content p, main.content li { text-align: left; }
+
+/* Judul */
+h1, h2, h3, h1.title { color: var(--teal); font-family: "Roboto Slab", "Zilla Slab", Georgia, serif; font-weight: 700; }
+main.content h2 { border-bottom: 2px solid var(--teal-muda); padding-bottom: .35rem; }
+main.content h2::before {
+  content: ""; display: inline-block; width: .45em; height: .45em;
+  margin-right: .5em; background: var(--aksen); border-radius: 2px;
+}
+
+/* Sidebar kiri */
+#quarto-sidebar { background: var(--teal-muda) !important; padding: 0 .75rem; }
+#quarto-sidebar .sidebar-header {
+  background: var(--teal) radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.5px) 0 0 / 14px 14px;
+  margin: 0 -.75rem; padding: 0 .75rem .75rem;
+}
+#quarto-sidebar .sidebar-header::before { outline-color: var(--aksen); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+#quarto-sidebar .sidebar-title { width: 100%; text-align: center; font-size: 1.15rem; font-weight: 700; }
+#quarto-sidebar .sidebar-title > a, #quarto-sidebar .sidebar-header a { color: #fff !important; text-align: center; }
+#quarto-sidebar .sidebar-tools-main { justify-content: center; margin-top: .4rem; }
+#quarto-sidebar .sidebar-item { text-align: left; }
+#quarto-sidebar a.sidebar-link { color: var(--teal-tua); text-align: left; display: block; padding: .3rem .55rem; border-radius: 6px; }
+#quarto-sidebar a.sidebar-link:hover { background: rgba(0,112,124,.1); }
+#quarto-sidebar a.sidebar-link.active { background: var(--teal); color: #fff !important; font-weight: 600; }
+
+/* Sidebar kanan / Daftar Isi (teal muda) */
+#quarto-margin-sidebar { background: var(--sb-kanan); border-radius: 10px; padding: .75rem .9rem; }
+#quarto-margin-sidebar #toc-title { color: var(--teal-tua); border-bottom: 2px solid var(--aksen); padding-bottom: .3rem; }
+#TOC a.nav-link { color: var(--teal-tua); }
+#TOC a.nav-link:hover { color: var(--teal); }
+#TOC a.nav-link.active { color: var(--teal) !important; border-left-color: var(--aksen) !important; font-weight: 600; }
+#quarto-margin-sidebar .toc-actions a, #quarto-margin-sidebar .toc-actions i { color: var(--teal-tua); }
+
+/* Tautan, kode, penanda */
+main.content a { color: var(--teal); }
+main.content div.sourceCode { background: #f3f8f9; border: 1px solid #d5e9ec; border-left: 4px solid var(--teal); border-radius: 8px; }
+main.content pre.sourceCode { background: transparent; }
+main.content .cell-output pre { background: #fff; border: 1px dashed #b9d9de; border-radius: 8px; padding: .6rem .8rem; }
+
+/* Foto di bagian Penulis */
+#penulis .author-portrait { outline-color: var(--teal); }
+
+/* Hormati pembungkus yang memang dipusatkan (kartu penulis, dsb.)
+   Harus di bawah aturan "main.content p { text-align:left }" di atas. */
+main.content div[style*="text-align:center"] p,
+main.content div[style*="text-align: center"] p,
+main.content div[style*="text-align:center"] h1,
+main.content div[style*="text-align: center"] h1,
+main.content div[style*="text-align:center"] h2,
+main.content div[style*="text-align: center"] h2,
+main.content div[style*="text-align:center"] h3,
+main.content div[style*="text-align: center"] h3,
+main.content .author-card p,
+main.content .author-card h3 {
+  text-align: center;
+}
+
+/* ===== Sidebar kiri: logo ITSB (atas), foto, judul, ikon sosial ===== */
+#quarto-sidebar .sidebar-header { display: flex; flex-direction: column; align-items: center; }
+#quarto-sidebar .sidebar-header::before { order: 1; flex: none; }
+#quarto-sidebar .logo-itsb { order: 0; }
+#quarto-sidebar .sidebar-title { order: 2; }
+#quarto-sidebar .sidebar-sosial { order: 3; }
+
+/* Logo tanpa kotak putih: hanya tepi putih berkilau mengikuti bentuk huruf */
+#quarto-sidebar .logo-itsb {
+  display: block; width: 130px; height: 41px; margin: 1.1rem 0 .1rem; flex: none;
+  background: url("data:image/png;base64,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") center / contain no-repeat;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 5px rgba(255,255,255,.85));
+}
+
+/* Ikon LinkedIn, GitHub, Gmail di bawah judul */
+#quarto-sidebar .sidebar-sosial { display: flex; justify-content: center; gap: 1.1rem; margin-top: .55rem; }
+#quarto-sidebar .sidebar-sosial a {
+  color: #fff !important; font-size: 1.35rem; line-height: 1; text-decoration: none;
+  transition: transform .15s, color .15s;
+}
+#quarto-sidebar .sidebar-sosial a:hover { color: var(--aksen) !important; transform: translateY(-2px); }
+
+/* ===== Tabel: header teal, baris zebra teal muda, garis bawah jingga =====
+   Memakai !important karena style.css lama memberi bingkai gelap dan teks putih pada tabel. */
+main.content table:not(.sourceCode) {
+  background: #fff !important; color: var(--teks) !important;
+  border: 1px solid #cfe5e8 !important; outline: none !important; box-shadow: none !important;
+  border-radius: 10px !important; overflow: hidden; padding: 0 !important;
+  border-collapse: separate !important; border-spacing: 0 !important; margin: 1rem auto;
+}
+main.content table:not(.sourceCode) > thead > tr > th {
+  background: var(--teal) !important; color: #fff !important; box-shadow: none !important;
+  border: 0 !important; border-bottom: 3px solid var(--aksen) !important;
+  font-weight: 600; padding: .5rem .75rem !important; text-shadow: none !important;
+}
+main.content table:not(.sourceCode) > tbody > tr > td,
+main.content table:not(.sourceCode) > tbody > tr > th {
+  background: #fff !important; color: var(--teks) !important; box-shadow: none !important;
+  border: 0 !important; border-top: 1px solid #e3eff1 !important;
+  padding: .45rem .75rem !important; line-height: 1.55 !important; height: auto !important;
+  text-shadow: none !important;
+}
+main.content table:not(.sourceCode) > tbody > tr:first-child > * { border-top: 0 !important; }
+main.content table:not(.sourceCode) > tbody > tr:nth-child(even) > * { background: #f1fafb !important; }
+main.content table:not(.sourceCode) > tbody > tr:hover > * { background: var(--teal-muda) !important; }
+main.content table:not(.sourceCode) > tbody > tr > * strong,
+main.content table:not(.sourceCode) > tbody > tr > * em,
+main.content table:not(.sourceCode) > tbody > tr > * span,
+main.content table:not(.sourceCode) > tbody > tr > * .math { color: inherit !important; }
+main.content table:not(.sourceCode) > tbody > tr > * a { color: var(--teal) !important; }
+main.content table:not(.sourceCode) > tbody > tr > th:first-child { color: var(--teal-tua) !important; font-weight: 600; }
+main.content table caption, main.content .table-caption, main.content caption.caption-top {
+  color: var(--teal-tua) !important; font-weight: 600; text-align: left;
+}

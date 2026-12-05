@@ -120,16 +120,28 @@ Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata *
 Jika mesin benar ($\mu = 250$), maka menurut CLT $\bar{x} \sim N(250, 6/\sqrt{36} = 1)$. Kita lihat seberapa "jauh" 247,6 dari distribusi tersebut:
 
 ```{r}
+#| include: false
+library(knitr)
+pal <- list(teal = "#00707c", teal_tua = "#005660", teal_sedang = "#6bbcc6",
+            jingga = "#f2a93b", jingga_tua = "#e8890c", abu = "#8fb0b6")
+knit_hooks$set(par = function(before, options, envir) {
+  if (before && options$fig.show != "none")
+    par(col.main = pal$teal_tua, col.lab = "#3d5a5f", col.axis = "#3d5a5f", fg = "#7f9ea3")
+})
+opts_chunk$set(par = TRUE)
+```
+
+```{r}
 library(knitr)
 mu0 <- 250; sigma <- 6; n <- 36; xbar <- 247.6
 se <- sigma / sqrt(n)
 
 set.seed(10)
 xbar_jika_H0 <- replicate(100000, mean(rnorm(n, mu0, sigma)))
-hist(xbar_jika_H0, breaks = 60, col = "#c6dbef", border = "white", freq = FALSE,
+hist(xbar_jika_H0, breaks = 60, col = pal$teal_sedang, border = "white", freq = FALSE,
      main = "Distribusi x-bar JIKA mesin bekerja benar (mu = 250)",
      xlab = "Rata-rata 36 kemasan (gram)")
-abline(v = c(xbar, 2 * mu0 - xbar), col = "firebrick", lwd = 2, lty = c(1, 2))
+abline(v = c(xbar, 2 * mu0 - xbar), col = pal$jingga_tua, lwd = 2, lty = c(1, 2))
 ```
 
 ```{r}
@@ -219,10 +231,10 @@ c(Dua_arah = qnorm(1 - alpha / 2), Kanan = qnorm(1 - alpha), Kiri = qnorm(alpha)
 ```{r}
 gambar_daerah <- function(arah, judul, alpha = 0.05) {
   x <- seq(-4, 4, length.out = 400)
-  plot(x, dnorm(x), type = "l", lwd = 2, main = judul, xlab = "z", ylab = "", yaxt = "n")
+  plot(x, dnorm(x), type = "l", lwd = 2, col = pal$teal_tua, main = judul, xlab = "z", ylab = "", yaxt = "n")
   arsir <- function(a, b) polygon(c(a, seq(a, b, length.out = 100), b),
                                   c(0, dnorm(seq(a, b, length.out = 100)), 0),
-                                  col = rgb(0.8, 0.2, 0.2, 0.5), border = NA)
+                                  col = adjustcolor(pal$jingga, alpha.f = 0.75), border = NA)
   if (arah == "dua")   { k <- qnorm(1 - alpha / 2); arsir(-4, -k); arsir(k, 4) }
   if (arah == "kanan") { k <- qnorm(1 - alpha); arsir(k, 4) }
   if (arah == "kiri")  { k <- qnorm(alpha); arsir(-4, k) }
@@ -237,7 +249,7 @@ gambar_daerah("kiri",  "Kiri (-1,645)")
 par(mfrow = c(1, 1))
 ```
 
-Daerah merah adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji dua arah, $\alpha$ dibagi dua ke kedua ekor.
+Daerah berwarna jingga adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji dua arah, $\alpha$ dibagi dua ke kedua ekor.
 
 ::: {.callout-note title="Catatan Tambahan"}
 Perbedaan daerah penolakan pada uji dua arah dan satu arah menunjukkan bahwa keputusan statistik sangat bergantung pada pertanyaan yang ingin dijawab. Pada uji dua arah, kemungkinan perbedaan diperhatikan dari kedua sisi distribusi, sedangkan pada uji satu arah perhatian hanya diberikan pada satu sisi sesuai dugaan penelitian. Dengan demikian, penentuan arah pengujian harus dilakukan secara tepat karena dapat memengaruhi batas pengambilan keputusan.
@@ -260,13 +272,13 @@ p_dua
 
 ```{r}
 x <- seq(-4, 4, length.out = 400)
-plot(x, dnorm(x), type = "l", lwd = 2, xlab = "z", ylab = "", yaxt = "n",
+plot(x, dnorm(x), type = "l", lwd = 2, col = pal$teal_tua, xlab = "z", ylab = "", yaxt = "n",
      main = paste0("P-value dua arah = luas kedua ekor = ", round(p_dua, 4)))
 for (bts in list(c(-4, -abs(z_hitung)), c(abs(z_hitung), 4))) {
   xs <- seq(bts[1], bts[2], length.out = 100)
-  polygon(c(bts[1], xs, bts[2]), c(0, dnorm(xs), 0), col = rgb(0.2, 0.4, 0.8, 0.5), border = NA)
+  polygon(c(bts[1], xs, bts[2]), c(0, dnorm(xs), 0), col = adjustcolor(pal$teal, alpha.f = 0.5), border = NA)
 }
-abline(v = c(-1.96, 1.96), lty = 2, col = "firebrick")
+abline(v = c(-1.96, 1.96), lty = 2, col = pal$jingga_tua)
 text(z_hitung, 0.12, labels = paste0("z = ", round(z_hitung, 2)), pos = 2)
 ```
 
@@ -410,9 +422,9 @@ mean(p_values_H0 <= 0.05)   # proporsi kesalahan Tipe I
 ```
 
 ```{r}
-hist(p_values_H0, breaks = 20, col = "#c6dbef", border = "white",
+hist(p_values_H0, breaks = 20, col = pal$teal_sedang, border = "white",
      main = "Distribusi p-value ketika H0 BENAR: seragam", xlab = "p-value", ylab = "Frekuensi")
-abline(v = 0.05, col = "firebrick", lwd = 2)
+abline(v = 0.05, col = pal$jingga_tua, lwd = 2)
 ```
 
 Ketika $H_0$ benar, *p-value* tersebar **merata** antara 0 dan 1; sekitar 5% di antaranya jatuh di bawah 0,05 murni karena kebetulan. Itulah makna $\alpha$.
@@ -451,13 +463,13 @@ Dari hasil simulasi, diperoleh power sekitar 50,78%, yang berarti pengujian hany
 
 ```{r}
 mu_seq <- seq(245, 255, by = 0.05)
-plot(mu_seq, power_teori(mu_seq, 36), type = "l", lwd = 2, col = "#4C72B0", ylim = c(0, 1),
+plot(mu_seq, power_teori(mu_seq, 36), type = "l", lwd = 2, col = pal$teal, ylim = c(0, 1),
      xlab = "Rata-rata pengisian sebenarnya (gram)", ylab = "Power = P(tolak H0)",
      main = "Kurva Power Uji Dua Arah (H0: mu = 250)")
-lines(mu_seq, power_teori(mu_seq, 100), lwd = 2, col = "#DD8452")
-lines(mu_seq, power_teori(mu_seq, 36, alpha = 0.01), lwd = 2, lty = 2, col = "#4C72B0")
-abline(h = c(0.05, 0.8), lty = 3, col = "grey50")
-legend("top", bty = "n", lwd = 2, lty = c(1, 1, 2), col = c("#4C72B0", "#DD8452", "#4C72B0"), cex = 0.8,
+lines(mu_seq, power_teori(mu_seq, 100), lwd = 2, col = pal$jingga_tua)
+lines(mu_seq, power_teori(mu_seq, 36, alpha = 0.01), lwd = 2, lty = 2, col = pal$teal)
+abline(h = c(0.05, 0.8), lty = 3, col = pal$abu)
+legend("top", bty = "n", lwd = 2, lty = c(1, 1, 2), col = c(pal$teal, pal$jingga_tua, pal$teal), cex = 0.8,
        legend = c("n = 36, alpha = 0,05", "n = 100, alpha = 0,05", "n = 36, alpha = 0,01"))
 ```
 

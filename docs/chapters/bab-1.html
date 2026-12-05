@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Deskripsi singkat tentang buku">
+<meta name="description" content="Catatan belajar mata kuliah Introduction to Statistics (SDT-1102)">
 
 <title>1&nbsp; Praktikum P09: Sampling Distribution dan Estimasi – Introduction to Statistics (SDT-1102)</title>
 <style>
@@ -146,6 +146,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/tema.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -176,7 +177,7 @@ window.Quarto = {
         <div class="sidebar-tools-main tools-wide">
     <a href="../P09.pdf" title="Pratinjau PDF" class="quarto-navigation-tool px-1" aria-label="Pratinjau PDF"><i class="bi bi-file-pdf"></i></a>
     <a href="../epub-reader.html" title="Pratinjau EPUB" class="quarto-navigation-tool px-1" aria-label="Pratinjau EPUB"><i class="bi bi-journal"></i></a>
-    <a href="https://github.com/abenan3038/Quarto-Mr-B.git" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/abenan3038/Quarto-Mr-B" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
 </div>
     </div>
       </div>
@@ -208,7 +209,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">P11</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Praktikum P11: Uji z dan Uji t</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -223,7 +224,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
@@ -279,7 +280,7 @@ window.Quarto = {
   <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">1.14</span> Rangkuman dan Kesimpulan</a></li>
   <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">1.15</span> Referensi Pendukung</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/abenan3038/Quarto-Mr-B.git/edit/main/chapters/bab-1.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/abenan3038/Quarto-Mr-B.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/abenan3038/Quarto-Mr-B/edit/main/chapters/bab-1.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/abenan3038/Quarto-Mr-B/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -492,12 +493,20 @@ window.Quarto = {
 <p>Kita memakai populasi <strong>20.000 mahasiswa</strong> dengan variabel <strong>waktu layar harian</strong> (jam) yang <strong>menjulur kanan</strong> – bentuk yang sengaja dipilih jauh dari lonceng.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">909</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">20000</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>populasi <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rgamma</span>(N, <span class="at">shape =</span> <span class="dv">2</span>, <span class="at">rate =</span> <span class="fl">0.4</span>), <span class="dv">2</span>)   <span class="co"># jam per hari</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(populasi)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((populasi <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))                   <span class="co"># SD populasi (pembagi N)</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">N =</span> N, <span class="at">mu =</span> <span class="fu">round</span>(mu, <span class="dv">3</span>), <span class="at">sigma =</span> <span class="fu">round</span>(sigma, <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Palet warna bab ini (selaras dengan tema.css: teal, aksen jingga)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">teal =</span> <span class="st">"#00707c"</span>, <span class="at">teal_tua =</span> <span class="st">"#005660"</span>, <span class="at">teal_sedang =</span> <span class="st">"#6bbcc6"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">jingga =</span> <span class="st">"#f2a93b"</span>, <span class="at">jingga_tua =</span> <span class="st">"#e8890c"</span>, <span class="at">abu =</span> <span class="st">"#8fb0b6"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>knit_hooks<span class="sc">$</span><span class="fu">set</span>(<span class="at">par =</span> <span class="cf">function</span>(before, options, envir) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (before <span class="sc">&amp;&amp;</span> options<span class="sc">$</span>fig.show <span class="sc">!=</span> <span class="st">"none"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">par</span>(<span class="at">col.main =</span> pal<span class="sc">$</span>teal_tua, <span class="at">col.lab =</span> <span class="st">"#3d5a5f"</span>, <span class="at">col.axis =</span> <span class="st">"#3d5a5f"</span>, <span class="at">fg =</span> <span class="st">"#7f9ea3"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">par =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">909</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">20000</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>populasi <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rgamma</span>(N, <span class="at">shape =</span> <span class="dv">2</span>, <span class="at">rate =</span> <span class="fl">0.4</span>), <span class="dv">2</span>)   <span class="co"># jam per hari</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(populasi)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((populasi <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))                   <span class="co"># SD populasi (pembagi N)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">N =</span> N, <span class="at">mu =</span> <span class="fu">round</span>(mu, <span class="dv">3</span>), <span class="at">sigma =</span> <span class="fu">round</span>(sigma, <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        N        mu     sigma 
 20000.000     5.010     3.551 </code></pre>
@@ -509,11 +518,11 @@ window.Quarto = {
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>banyak_rata <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(populasi, <span class="dv">40</span>)))</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(populasi, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"#9ecae1"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">main =</span> <span class="st">"Populasi (N = 20.000)"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(populasi, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal_sedang, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">main =</span> <span class="st">"Populasi (N = 20.000)"</span>,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Jam per hari"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(satu_sampel, <span class="at">breaks =</span> <span class="dv">12</span>, <span class="at">col =</span> <span class="st">"#fdae6b"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">main =</span> <span class="st">"Satu sampel (n = 40)"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(satu_sampel, <span class="at">breaks =</span> <span class="dv">12</span>, <span class="at">col =</span> pal<span class="sc">$</span>jingga, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">main =</span> <span class="st">"Satu sampel (n = 40)"</span>,</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Jam per hari"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(banyak_rata, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(banyak_rata, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Sampling distribution x-bar"</span>, <span class="at">xlab =</span> <span class="st">"Rata-rata sampel (n = 40)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -618,11 +627,11 @@ window.Quarto = {
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nn <span class="cf">in</span> n_list) {</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  rata <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(populasi, nn)))</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(rata, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">freq =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(rata, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">freq =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, nn, <span class="st">"  (SE = "</span>, <span class="fu">round</span>(sigma <span class="sc">/</span> <span class="fu">sqrt</span>(nn), <span class="dv">2</span>), <span class="st">")"</span>),</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"Rata-rata sampel"</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, mu, sigma <span class="sc">/</span> <span class="fu">sqrt</span>(nn)), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> mu, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, mu, sigma <span class="sc">/</span> <span class="fu">sqrt</span>(nn)), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> pal<span class="sc">$</span>jingga_tua, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> mu, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal_tua)</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -633,7 +642,7 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Kurva merah adalah distribusi normal dengan mean <span class="math inline">\(\mu\)</span> dan SD <span class="math inline">\(\sigma/\sqrt{n}\)</span>. Semakin besar <span class="math inline">\(n\)</span>: (1) distribusi semakin <strong>sempit</strong>, dan (2) bentuknya semakin <strong>mendekati normal</strong> meskipun populasinya menjulur kanan.</p>
+<p>Kurva jingga adalah distribusi normal dengan mean <span class="math inline">\(\mu\)</span> dan SD <span class="math inline">\(\sigma/\sqrt{n}\)</span>. Semakin besar <span class="math inline">\(n\)</span>: (1) distribusi semakin <strong>sempit</strong>, dan (2) bentuknya semakin <strong>mendekati normal</strong> meskipun populasinya menjulur kanan.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -669,13 +678,13 @@ window.Quarto = {
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="fl">2.5</span>, <span class="dv">1</span>))</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nama <span class="cf">in</span> <span class="fu">names</span>(pop_bentuk)) {</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(pop_bentuk[[nama]], <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"#9ecae1"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(pop_bentuk[[nama]], <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal_sedang, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Populasi:"</span>, nama), <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nn <span class="cf">in</span> ukuran) {</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (nama <span class="cf">in</span> <span class="fu">names</span>(pop_bentuk)) {</span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    rata <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">3000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(pop_bentuk[[nama]], nn)))</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hist</span>(rata, <span class="at">breaks =</span> <span class="dv">35</span>, <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hist</span>(rata, <span class="at">breaks =</span> <span class="dv">35</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">main =</span> <span class="fu">paste0</span>(nama, <span class="st">", n = "</span>, nn), <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>)</span>
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -817,11 +826,11 @@ window.Quarto = {
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nn <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">300</span>)) {</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  p_hat <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">5000</span>, <span class="at">size =</span> nn, <span class="at">prob =</span> p_benar) <span class="sc">/</span> nn</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(p_hat, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.005</span>, <span class="fl">0.4</span>, <span class="at">by =</span> <span class="fl">0.01</span>), <span class="at">col =</span> <span class="st">"#fdae6b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(p_hat, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.005</span>, <span class="fl">0.4</span>, <span class="at">by =</span> <span class="fl">0.01</span>), <span class="at">col =</span> pal<span class="sc">$</span>jingga, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.3</span>),</span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, nn, <span class="st">": np = "</span>, nn <span class="sc">*</span> p_benar), <span class="at">xlab =</span> <span class="st">"Proporsi sampel"</span>)</span>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, p_benar, <span class="fu">sqrt</span>(p_benar <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_benar) <span class="sc">/</span> nn)), <span class="at">add =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> pal<span class="sc">$</span>teal_tua, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
 <span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -965,10 +974,10 @@ window.Quarto = {
 <p>Karena <span class="math inline">\(SE \propto 1/\sqrt{n}\)</span>, untuk <strong>membagi dua</strong> SE dibutuhkan sampel <strong>empat kali lipat</strong>. Presisi semakin mahal: menambah <span class="math inline">\(n\)</span> dari 100 ke 400 memberi keuntungan yang sama dengan dari 400 ke 1.600.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">1000</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(n_seq, sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n_seq), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(n_seq, sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n_seq), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal,</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Ukuran sampel (n)"</span>, <span class="at">ylab =</span> <span class="st">"Standard error"</span>,</span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"SE Menurun Cepat di Awal, Lalu Melandai"</span>)</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>), sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>)), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">cex =</span> <span class="fl">1.3</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>), sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>)), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> pal<span class="sc">$</span>jingga_tua, <span class="at">cex =</span> <span class="fl">1.3</span>)</span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>), sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>)), <span class="at">pos =</span> <span class="dv">3</span>,</span>
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">labels =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">SE = "</span>, <span class="fu">round</span>(sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">400</span>)), <span class="dv">2</span>)))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -1091,11 +1100,11 @@ window.Quarto = {
 <p>Dalam praktik <span class="math inline">\(\sigma\)</span> hampir tidak pernah diketahui dan diganti <span class="math inline">\(s\)</span>. Penggantian ini menambah ketidakpastian, sehingga nilai kritis diambil dari <strong>distribusi t</strong> dengan derajat bebas <span class="math inline">\(df = n - 1\)</span>:</p>
 <p><span class="math display">\[\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}}\]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x), <span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">ylab =</span> <span class="st">"Kepadatan"</span>, <span class="at">xlab =</span> <span class="st">"Nilai"</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x), <span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal_tua, <span class="at">ylab =</span> <span class="st">"Kepadatan"</span>, <span class="at">xlab =</span> <span class="st">"Nilai"</span>,</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">main =</span> <span class="st">"Distribusi t Berekor Lebih Tebal dari Normal"</span>)</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dt</span>(x, <span class="at">df =</span> <span class="dv">3</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>)</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dt</span>(x, <span class="at">df =</span> <span class="dv">10</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"darkorange"</span>)</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"firebrick"</span>, <span class="st">"darkorange"</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dt</span>(x, <span class="at">df =</span> <span class="dv">3</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> pal<span class="sc">$</span>jingga_tua)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dt</span>(x, <span class="at">df =</span> <span class="dv">10</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal_sedang)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">col =</span> <span class="fu">c</span>(pal<span class="sc">$</span>teal_tua, pal<span class="sc">$</span>jingga_tua, pal<span class="sc">$</span>teal_sedang),</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Normal baku (z)"</span>, <span class="st">"t, df = 3"</span>, <span class="st">"t, df = 10"</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -1187,8 +1196,8 @@ attr(,"conf.level")
 <span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NULL</span>, <span class="at">xlim =</span> <span class="fu">range</span>(selang), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">1</span>, B), <span class="at">xlab =</span> <span class="st">"Waktu layar (jam)"</span>, <span class="at">ylab =</span> <span class="st">"Sampel ke-"</span>,</span>
 <span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"100 Selang Kepercayaan 95%: "</span>, <span class="fu">sum</span>(memuat), <span class="st">" memuat mu"</span>))</span>
 <span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(selang[, <span class="st">"bawah"</span>], <span class="dv">1</span><span class="sc">:</span>B, selang[, <span class="st">"atas"</span>], <span class="dv">1</span><span class="sc">:</span>B,</span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">col =</span> <span class="fu">ifelse</span>(memuat, <span class="st">"grey50"</span>, <span class="st">"firebrick"</span>), <span class="at">lwd =</span> <span class="fu">ifelse</span>(memuat, <span class="dv">1</span>, <span class="fl">2.5</span>))</span>
-<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> mu, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">col =</span> <span class="fu">ifelse</span>(memuat, pal<span class="sc">$</span>abu, pal<span class="sc">$</span>jingga_tua), <span class="at">lwd =</span> <span class="fu">ifelse</span>(memuat, <span class="dv">1</span>, <span class="fl">2.5</span>))</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> mu, <span class="at">col =</span> pal<span class="sc">$</span>teal, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1197,7 +1206,7 @@ attr(,"conf.level")
 </div>
 </div>
 </div>
-<p>Garis merah adalah selang yang <strong>gagal</strong> memuat <span class="math inline">\(\mu\)</span>. Kita tidak pernah tahu apakah selang <em>kita</em> termasuk yang merah – tetapi kita tahu prosedurnya berhasil sekitar 95% dari waktu.</p>
+<p>Garis jingga adalah selang yang <strong>gagal</strong> memuat <span class="math inline">\(\mu\)</span>. Kita tidak pernah tahu apakah selang <em>kita</em> termasuk yang jingga – tetapi kita tahu prosedurnya berhasil sekitar 95% dari waktu.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 43%">
@@ -1446,7 +1455,7 @@ attr(,"conf.level")
 <section id="langkah-2-estimasi-rata-rata-nilai-transaksi" class="level3" data-number="1.9.2">
 <h3 data-number="1.9.2" class="anchored" data-anchor-id="langkah-2-estimasi-rata-rata-nilai-transaksi"><span class="header-section-number">1.9.2</span> Langkah 2: Estimasi Rata-rata Nilai Transaksi</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(nilai_trx <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">breaks =</span> <span class="dv">25</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(nilai_trx <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">breaks =</span> <span class="dv">25</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Nilai Transaksi QRIS Harian (UMKM pengguna)"</span>, <span class="at">xlab =</span> <span class="st">"Ribu Rp per hari"</span>,</span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Jumlah UMKM"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -1486,10 +1495,10 @@ attr(,"conf.level")
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>boot_mean <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(nilai_trx, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(boot_mean <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(boot_mean <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> pal<span class="sc">$</span>teal, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Distribusi Bootstrap Rata-rata Nilai Transaksi"</span>, <span class="at">xlab =</span> <span class="st">"Ribu Rp per hari"</span>)</span>
 <span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x, <span class="fu">mean</span>(nilai_trx) <span class="sc">/</span> <span class="dv">1000</span>, <span class="fu">sd</span>(nilai_trx) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(nilai_trx)) <span class="sc">/</span> <span class="dv">1000</span>),</span>
-<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> pal<span class="sc">$</span>jingga_tua, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1893,32 +1902,6 @@ attr(,"conf.level")
 </section>
 
 </main> <!-- /main -->
-<script>
-
-document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((link) => {
-
-  if (link.classList.contains("quarto-navigation-tool")) {
-
-    return;
-
-  }
-
-
-
-  window.tippy(link, {
-
-    content: link.href,
-
-    placement: "top",
-
-    maxWidth: 480,
-
-  });
-
-});
-
-</script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -2432,9 +2415,53 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/abenan3038/Quarto-Mr-B/edit/main/chapters/bab-1.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/abenan3038/Quarto-Mr-B/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div></div></footer><script>
+
+document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((link) => {
+
+  if (link.classList.contains("quarto-navigation-tool")) {
+
+    return;
+
+  }
+
+
+
+  window.tippy(link, {
+
+    content: link.href,
+
+    placement: "top",
+
+    maxWidth: 480,
+
+  });
+
+});
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var h = document.querySelector("#quarto-sidebar .sidebar-header");
+  if (!h || h.querySelector(".sidebar-sosial")) return;
+  var logo = document.createElement("div");
+  logo.className = "logo-itsb";
+  logo.setAttribute("role", "img");
+  logo.setAttribute("aria-label", "Institut Teknologi Sains Bandung");
+  h.insertBefore(logo, h.firstChild);
+  var s = document.createElement("div");
+  s.className = "sidebar-sosial";
+  s.innerHTML =
+    '<a href="https://www.linkedin.com/in/afnan-nur-fakhru-arifin-77776740b/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>' +
+    '<a href="https://github.com/abenan3038/Quarto-Mr-B" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="bi bi-github"></i></a>' +
+    '<a href="mailto:gantengnan4@gmail.com" title="Gmail" aria-label="Gmail"><i class="bi bi-envelope-fill"></i></a>';
+  h.appendChild(s);
+});
+</script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/abenan3038/Quarto-Mr-B.git/edit/main/chapters/bab-1.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/abenan3038/Quarto-Mr-B.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div></div></footer><script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

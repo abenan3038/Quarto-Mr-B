@@ -3,7 +3,7 @@ project:
   output-dir: docs
   resources:
     - .nojekyll
-    - images/author/Bakti.png
+    - images/author/Afnan.png
     - epub-reader.html
     - assets/epub-reader.js
 
@@ -11,9 +11,9 @@ book:
   title: "Introduction to Statistics (SDT-1102)"
   author: "Afnan Nur Fakhru Arifin"
   date: today
-  description: "Deskripsi singkat tentang buku"
+  description: "Catatan belajar mata kuliah Introduction to Statistics (SDT-1102)"
   cover-image: images/Cover.png
-  repo-url: https://github.com/abenan3038/Quarto-Mr-B.git
+  repo-url: https://github.com/abenan3038/Quarto-Mr-B
   repo-actions: [edit, issue]
   sidebar:
     tools:
@@ -41,7 +41,10 @@ link-citations: true
 format:
   html:
     theme: cosmo
-    css: assets/style.css
+    css:
+      - assets/style.css
+      - assets/tema.css
+    toc-expand: true
     toc: true
     toc-depth: 3
     number-sections: true
@@ -49,7 +52,27 @@ format:
     code-fold: false
     smooth-scroll: true
     link-external-newwindow: true
-    include-after-body: assets/hover-preview.html
+    include-after-body:
+      - file: assets/hover-preview.html
+      - text: |
+          <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            var h = document.querySelector("#quarto-sidebar .sidebar-header");
+            if (!h || h.querySelector(".sidebar-sosial")) return;
+            var logo = document.createElement("div");
+            logo.className = "logo-itsb";
+            logo.setAttribute("role", "img");
+            logo.setAttribute("aria-label", "Institut Teknologi Sains Bandung");
+            h.insertBefore(logo, h.firstChild);
+            var s = document.createElement("div");
+            s.className = "sidebar-sosial";
+            s.innerHTML =
+              '<a href="https://www.linkedin.com/in/afnan-nur-fakhru-arifin-77776740b/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>' +
+              '<a href="https://github.com/abenan3038/Quarto-Mr-B" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="bi bi-github"></i></a>' +
+              '<a href="mailto:gantengnan4@gmail.com" title="Gmail" aria-label="Gmail"><i class="bi bi-envelope-fill"></i></a>';
+            h.appendChild(s);
+          });
+          </script>
     include-in-header:
       text: |
         <meta name="author" content="Bakti Siregar, M.Sc.">
